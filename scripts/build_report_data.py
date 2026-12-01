@@ -12,13 +12,14 @@ Writes to data/derived/:
 
     report_q1.json   median sale price of every city, with the number of sales
     report_q2.json   mean and median of every city using ALL rows, and the gap between them
+    report_q3.json   rank of every city by mean sale price, with all rows and with the price rule
 
 Rules (the assignment's analysis rules, following docs/data_description_sheet.md):
 
   * Price scope: sale_price from $10,000 to $5,000,000, inclusive.
   * City means "city, state" together (18 values), for example "Champaign, IL".
   * The median is used unless a question asks for the mean.
-  * Q2 is the exception: it uses all rows, with no price rule.
+  * Q2 uses all rows, with no price rule. Q3 ranks with all rows and again with the rule.
   * Rows are never removed for sharing a street address; listing_id is the key.
 """
 
@@ -97,10 +98,42 @@ def q2(df):
     }
 
 
+def q3(df):
+    """Rank cities by mean sale price twice. Rank 1 is the highest mean; ties share a rank."""
+    v = valid_price(df)
+    all_g = df.groupby("city_state")["sale_price"].agg(["mean", "count"])
+    scope_g = v.groupby("city_state")["sale_price"].agg(["mean", "count"])
+    t = all_g.join(scope_g, lsuffix="_all", rsuffix="_scope")
+    t["rank_all"] = t["mean_all"].rank(ascending=False, method="min").astype(int)
+    t["rank_scope"] = t["mean_scope"].rank(ascending=False, method="min").astype(int)
+    rows = []
+    for city, r in t.iterrows():
+        rows.append({
+            "city": city,
+            "mean_all": float(r["mean_all"]),
+            "mean_scope": float(r["mean_scope"]),
+            "rank_all": int(r["rank_all"]),
+            "rank_scope": int(r["rank_scope"]),
+            "places_gained": int(r["rank_all"] - r["rank_scope"]),  # positive = moved up
+            "sales_all": int(r["count_all"]),
+            "sales_scope": int(r["count_scope"]),
+        })
+    rows.sort(key=lambda r: (r["rank_all"], r["city"]))
+    return {
+        "rule": {"price_min": PRICE_MIN, "price_max": PRICE_MAX},
+        "rows_all": int(len(df)),
+        "rows_scope": int(len(v)),
+        "removed_low": int((df["sale_price"] < PRICE_MIN).sum()),
+        "removed_high": int((df["sale_price"] > PRICE_MAX).sum()),
+        "cities": rows,
+    }
+
+
 def main():
     df = load()
     write("report_q1.json", q1(df))
     write("report_q2.json", q2(df))
+    write("report_q3.json", q3(df))
 
 
 if __name__ == "__main__":

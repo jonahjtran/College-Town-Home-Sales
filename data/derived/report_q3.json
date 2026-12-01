@@ -1,0 +1,192 @@
+{
+ "rule": {
+  "price_min": 10000,
+  "price_max": 5000000
+ },
+ "rows_all": 35442,
+ "rows_scope": 35371,
+ "removed_low": 40,
+ "removed_high": 31,
+ "cities": [
+  {
+   "city": "Davis, CA",
+   "mean_all": 976896.1424017004,
+   "mean_scope": 976896.1424017004,
+   "rank_all": 1,
+   "rank_scope": 1,
+   "places_gained": 0,
+   "sales_all": 941,
+   "sales_scope": 941
+  },
+  {
+   "city": "Pittsboro, NC",
+   "mean_all": 954456.8478260869,
+   "mean_scope": 954456.8478260869,
+   "rank_all": 2,
+   "rank_scope": 2,
+   "places_gained": 0,
+   "sales_all": 92,
+   "sales_scope": 92
+  },
+  {
+   "city": "Chapel Hill, NC",
+   "mean_all": 837117.0795287187,
+   "mean_scope": 823824.2099815157,
+   "rank_all": 3,
+   "rank_scope": 3,
+   "places_gained": 0,
+   "sales_all": 2716,
+   "sales_scope": 2705
+  },
+  {
+   "city": "Charlottesville, VA",
+   "mean_all": 795161.4504504504,
+   "mean_scope": 759055.1014860456,
+   "rank_all": 4,
+   "rank_scope": 4,
+   "places_gained": 0,
+   "sales_all": 2775,
+   "sales_scope": 2759
+  },
+  {
+   "city": "Middleton, WI",
+   "mean_all": 709295.4046511628,
+   "mean_scope": 709295.4046511628,
+   "rank_all": 5,
+   "rank_scope": 5,
+   "places_gained": 0,
+   "sales_all": 645,
+   "sales_scope": 645
+  },
+  {
+   "city": "Ann Arbor, MI",
+   "mean_all": 656991.9867593512,
+   "mean_scope": 653387.5610242767,
+   "rank_all": 6,
+   "rank_scope": 6,
+   "places_gained": 0,
+   "sales_all": 3021,
+   "sales_scope": 3007
+  },
+  {
+   "city": "Carrboro, NC",
+   "mean_all": 612494.6586538461,
+   "mean_scope": 621410.1463414634,
+   "rank_all": 7,
+   "rank_scope": 7,
+   "places_gained": 0,
+   "sales_all": 208,
+   "sales_scope": 205
+  },
+  {
+   "city": "Newberry, FL",
+   "mean_all": 497059.6118421053,
+   "mean_scope": 497059.6118421053,
+   "rank_all": 8,
+   "rank_scope": 8,
+   "places_gained": 0,
+   "sales_all": 152,
+   "sales_scope": 152
+  },
+  {
+   "city": "Athens, GA",
+   "mean_all": 491376.8958777541,
+   "mean_scope": 455638.72442067735,
+   "rank_all": 9,
+   "rank_scope": 11,
+   "places_gained": -2,
+   "sales_all": 2814,
+   "sales_scope": 2805
+  },
+  {
+   "city": "Madison, WI",
+   "mean_all": 477144.4426002766,
+   "mean_scope": 477144.4426002766,
+   "rank_all": 10,
+   "rank_scope": 9,
+   "places_gained": 1,
+   "sales_all": 5061,
+   "sales_scope": 5061
+  },
+  {
+   "city": "State College, PA",
+   "mean_all": 473504.1547002221,
+   "mean_scope": 474550.1580118694,
+   "rank_all": 11,
+   "rank_scope": 10,
+   "places_gained": 1,
+   "sales_all": 1351,
+   "sales_scope": 1348
+  },
+  {
+   "city": "Savoy, IL",
+   "mean_all": 420053.16194331984,
+   "mean_scope": 420053.16194331984,
+   "rank_all": 12,
+   "rank_scope": 12,
+   "places_gained": 0,
+   "sales_all": 247,
+   "sales_scope": 247
+  },
+  {
+   "city": "West Lafayette, IN",
+   "mean_all": 416652.0936497755,
+   "mean_scope": 416652.0936497755,
+   "rank_all": 13,
+   "rank_scope": 13,
+   "places_gained": 0,
+   "sales_all": 1559,
+   "sales_scope": 1559
+  },
+  {
+   "city": "Gainesville, FL",
+   "mean_all": 403359.0887347088,
+   "mean_scope": 394709.4216206329,
+   "rank_all": 14,
+   "rank_scope": 14,
+   "places_gained": 0,
+   "sales_all": 5477,
+   "sales_scope": 5467
+  },
+  {
+   "city": "Iowa City, IA",
+   "mean_all": 389733.9916186485,
+   "mean_scope": 389733.9916186485,
+   "rank_all": 15,
+   "rank_scope": 15,
+   "places_gained": 0,
+   "sales_all": 1909,
+   "sales_scope": 1909
+  },
+  {
+   "city": "Lafayette, IN",
+   "mean_all": 282796.6627412496,
+   "mean_scope": 283162.2495905667,
+   "rank_all": 16,
+   "rank_scope": 16,
+   "places_gained": 0,
+   "sales_all": 3057,
+   "sales_scope": 3053
+  },
+  {
+   "city": "Champaign, IL",
+   "mean_all": 277275.69947506563,
+   "mean_scope": 277393.76323851204,
+   "rank_all": 17,
+   "rank_scope": 17,
+   "places_gained": 0,
+   "sales_all": 2286,
+   "sales_scope": 2285
+  },
+  {
+   "city": "Urbana, IL",
+   "mean_all": 246548.81167108755,
+   "mean_scope": 246548.81167108755,
+   "rank_all": 18,
+   "rank_scope": 18,
+   "places_gained": 0,
+   "sales_all": 1131,
+   "sales_scope": 1131
+  }
+ ]
+}

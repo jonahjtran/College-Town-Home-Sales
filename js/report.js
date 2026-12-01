@@ -239,6 +239,116 @@
     }));
   }
 
+  function q3(data) {
+    var cities = data.cities;                      // sorted by rank with all rows
+    var movers = cities.filter(function (c) { return c.places_gained !== 0; });
+    function ord(n) { var v = n % 100; return n + (v >= 11 && v <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+    function places(n) { return Math.abs(n) + (Math.abs(n) === 1 ? ' place' : ' places'); }
+    function moveText(c) { return c.places_gained > 0 ? 'up ' + places(c.places_gained) : 'down ' + places(c.places_gained); }
+    var nWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+    var count = movers.length;
+
+    document.getElementById('q3-title').textContent = count === 0
+      ? 'No city changes rank when sales outside the price rule are removed'
+      : (nWords[count] || count) + (count === 1 ? ' city changes' : ' cities change') + ' rank, led by ' +
+        movers.slice().sort(function (a, b) { return Math.abs(b.places_gained) - Math.abs(a.places_gained); })[0].city;
+
+    var ans = document.getElementById('q3-answer');
+    ans.textContent = '';
+    ans.appendChild(el('p', '', (nWords[count] || count) + ' of ' + cities.length + ' cities change rank when the ranking moves from all rows to sales priced $10,000 to $5,000,000: ' +
+      joinList(movers.map(function (c) { return c.city + ' (' + ord(c.rank_all) + ' to ' + ord(c.rank_scope) + ', ' + moveText(c) + ')'; })) +
+      '. The other ' + (cities.length - count) + ' keep their rank.'));
+    var ul = el('ul');
+    var big = movers.slice().sort(function (a, b) { return Math.abs(b.places_gained) - Math.abs(a.places_gained); })[0];
+    if (big) {
+      var passed = cities.filter(function (c) { return c !== big && big.places_gained < 0 && c.rank_scope < big.rank_scope && c.rank_all > big.rank_all; });
+      ul.appendChild(el('li', '', big.city + '\u2019s mean falls from ' + usd(big.mean_all) + ' to ' + usd(big.mean_scope) + ' (' + usd(big.mean_all - big.mean_scope) +
+        ') once its extreme sales are removed' + (passed.length ? ', which drops it below ' + joinList(passed.map(function (c) { return c.city + ' (' + usd(c.mean_scope) + ')'; })) : '') + '.'));
+    }
+    ul.appendChild(el('li', '', 'The rule removes ' + fmtInt.format(data.rows_all - data.rows_scope) + ' of ' + fmtInt.format(data.rows_all) + ' sales (' +
+      fmtInt.format(data.removed_low) + ' under $10,000 and ' + fmtInt.format(data.removed_high) + ' over $5,000,000). Several other means move too, but not enough to change a rank.'));
+    ans.appendChild(ul);
+
+    // Slope chart: left labels, lines in the middle, right labels
+    var chart = document.getElementById('q3-chart');
+    chart.textContent = '';
+    chart.style.setProperty('--n', cities.length);
+    var byScope = cities.slice().sort(function (a, b) { return a.rank_scope - b.rank_scope || (a.city < b.city ? -1 : 1); });
+    var hL = el('div', 'slope-head slope-head-left'); hL.appendChild(el('strong', '', 'All rows')); hL.appendChild(el('span', '', 'Mean, no price rule'));
+    var hM = el('div', 'slope-head');
+    var hR = el('div', 'slope-head slope-head-right'); hR.appendChild(el('strong', '', 'Price rule')); hR.appendChild(el('span', '', 'Sales $10,000 to $5,000,000'));
+    [hL, hM, hR].forEach(function (n) { chart.appendChild(n); });
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'slope-lines');
+    svg.setAttribute('viewBox', '0 0 100 ' + cities.length);
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    var lines = {};
+    cities.forEach(function (c) {
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', 0); ln.setAttribute('x2', 100);
+      ln.setAttribute('y1', c.rank_all - 0.5); ln.setAttribute('y2', c.rank_scope - 0.5);
+      ln.setAttribute('class', 'slope-line' + (c.places_gained !== 0 ? ' is-answer' : ''));
+      lines[c.city] = ln;
+    });
+    // quiet lines first so highlighted ones sit on top
+    cities.filter(function (c) { return c.places_gained === 0; }).forEach(function (c) { svg.appendChild(lines[c.city]); });
+    cities.filter(function (c) { return c.places_gained !== 0; }).forEach(function (c) { svg.appendChild(lines[c.city]); });
+
+    var left = el('ul', 'slope-list slope-left');
+    var right = el('ul', 'slope-list slope-right');
+    var items = [], byCity = {};
+    function tipLines(c) {
+      return [['Rank, all rows', ord(c.rank_all) + ' (' + usd(c.mean_all) + ')'],
+              ['Rank, price rule', ord(c.rank_scope) + ' (' + usd(c.mean_scope) + ')'],
+              ['Change', c.places_gained === 0 ? 'No change' : moveText(c)],
+              ['Sales', fmtInt.format(c.sales_all) + ' / ' + fmtInt.format(c.sales_scope)]];
+    }
+    function label(c, side) {
+      var li = el('li', 'slope-item' + (c.places_gained !== 0 ? ' is-answer' : ''));
+      li.tabIndex = 0;
+      var rank = side === 'left' ? c.rank_all : c.rank_scope;
+      var mean = side === 'left' ? c.mean_all : c.mean_scope;
+      li.setAttribute('aria-label', c.city + ': rank ' + c.rank_all + ' with all rows, rank ' + c.rank_scope + ' with the price rule');
+      li.appendChild(el('span', 'slope-rank', String(rank)));
+      li.appendChild(el('span', 'slope-city', c.city));
+      li.appendChild(el('span', 'slope-mean', usd(mean)));
+      if (side === 'right' && c.places_gained !== 0) li.appendChild(el('span', 'slope-move', (c.places_gained > 0 ? '+' : '\u2212') + Math.abs(c.places_gained)));
+      (byCity[c.city] = byCity[c.city] || []).push(li);
+      items.push({ row: li, anchor: li, title: c.city, lines: tipLines(c) });
+      return li;
+    }
+    cities.forEach(function (c) { left.appendChild(label(c, 'left')); });
+    byScope.forEach(function (c) { right.appendChild(label(c, 'right')); });
+    chart.appendChild(left);
+    var mid = el('div', 'slope-mid');
+    mid.appendChild(svg);
+    chart.appendChild(mid);
+    chart.appendChild(right);
+
+    function hot(city, on) {
+      (byCity[city] || []).forEach(function (n) { n.classList.toggle('is-hot', on); });
+      lines[city].classList.toggle('is-hot', on);
+    }
+    cities.forEach(function (c) {
+      (byCity[c.city] || []).forEach(function (n) {
+        ['mouseenter', 'focus'].forEach(function (ev) { n.addEventListener(ev, function () { hot(c.city, true); }); });
+        ['mouseleave', 'blur'].forEach(function (ev) { n.addEventListener(ev, function () { hot(c.city, false); }); });
+      });
+    });
+    attachTips(chart.parentNode, document.getElementById('q3-tip'), items);
+
+    document.getElementById('q3-source').textContent =
+      'Source: College-town home sales dataset, version 1.0 (2026). Left: all ' + fmtInt.format(data.rows_all) + ' rows. Right: sales priced $10,000 to $5,000,000 inclusive (n = ' +
+      fmtInt.format(data.rows_scope) + '). City is city and state together. Rank 1 is the highest mean.';
+
+    fillTable('q3-table', ['City', 'Rank, all rows', 'Mean, all rows', 'Rank, price rule', 'Mean, price rule', 'Change'], cities.map(function (c) {
+      return [c.city, String(c.rank_all), usd(c.mean_all), String(c.rank_scope), usd(c.mean_scope), c.places_gained === 0 ? 'No change' : moveText(c)];
+    }));
+  }
+
   function load(file, draw, titleId, name) {
     fetch(file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -255,4 +365,5 @@
 
   load('data/derived/report_q1.json', q1, 'q1-title', 'Q1');
   load('data/derived/report_q2.json', q2, 'q2-title', 'Q2');
+  load('data/derived/report_q3.json', q3, 'q3-title', 'Q3');
 })();
