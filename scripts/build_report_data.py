@@ -11,12 +11,14 @@ running the script again on the same CSV writes byte-identical files.
 Writes to data/derived/:
 
     report_q1.json   median sale price of every city, with the number of sales
+    report_q2.json   mean and median of every city using ALL rows, and the gap between them
 
 Rules (the assignment's analysis rules, following docs/data_description_sheet.md):
 
   * Price scope: sale_price from $10,000 to $5,000,000, inclusive.
   * City means "city, state" together (18 values), for example "Champaign, IL".
   * The median is used unless a question asks for the mean.
+  * Q2 is the exception: it uses all rows, with no price rule.
   * Rows are never removed for sharing a street address; listing_id is the key.
 """
 
@@ -68,9 +70,37 @@ def q1(df):
     }
 
 
+def q2(df):
+    """Mean and median of every city using all rows; gap = (mean - median) / median."""
+    rows = []
+    for city, d in df.groupby("city_state"):
+        p = d["sale_price"]
+        mean, median = float(p.mean()), float(p.median())
+        top = p.idxmax()
+        rows.append({
+            "city": city,
+            "mean": mean,
+            "median": median,
+            "gap_pct": (mean - median) / median * 100,
+            "sales": int(len(d)),
+            "max_price": int(p.max()),
+            "sales_over_max": int((p > PRICE_MAX).sum()),
+            "mean_without_top": float(p.drop(top).mean()),
+            "mean_in_scope": float(p[(p >= PRICE_MIN) & (p <= PRICE_MAX)].mean()),
+        })
+    rows.sort(key=lambda r: (-r["gap_pct"], r["city"]))
+    top_gap = rows[0]["gap_pct"]
+    return {
+        "rows_used": int(len(df)),
+        "winners": [r["city"] for r in rows if r["gap_pct"] == top_gap],
+        "cities": rows,
+    }
+
+
 def main():
     df = load()
     write("report_q1.json", q1(df))
+    write("report_q2.json", q2(df))
 
 
 if __name__ == "__main__":

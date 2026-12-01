@@ -1,0 +1,206 @@
+{
+ "rows_used": 35442,
+ "winners": [
+  "Athens, GA"
+ ],
+ "cities": [
+  {
+   "city": "Athens, GA",
+   "mean": 491376.8958777541,
+   "median": 370000.0,
+   "gap_pct": 32.80456645344705,
+   "sales": 2814,
+   "max_price": 81510000,
+   "sales_over_max": 4,
+   "mean_without_top": 462575.39459651615,
+   "mean_in_scope": 455638.72442067735
+  },
+  {
+   "city": "Charlottesville, VA",
+   "mean": 795161.4504504504,
+   "median": 615000.0,
+   "gap_pct": 29.294544788691123,
+   "sales": 2775,
+   "max_price": 10000000,
+   "sales_over_max": 15,
+   "mean_without_top": 791843.1957462148,
+   "mean_in_scope": 759055.1014860456
+  },
+  {
+   "city": "Middleton, WI",
+   "mean": 709295.4046511628,
+   "median": 611000.0,
+   "gap_pct": 16.087627602481636,
+   "sales": 645,
+   "max_price": 4750000,
+   "sales_over_max": 0,
+   "mean_without_top": 703021.0186335404,
+   "mean_in_scope": 709295.4046511628
+  },
+  {
+   "city": "Champaign, IL",
+   "mean": 277275.69947506563,
+   "median": 240000.0,
+   "gap_pct": 15.531541447944013,
+   "sales": 2286,
+   "max_price": 4500000,
+   "sales_over_max": 0,
+   "mean_without_top": 275427.6800875274,
+   "mean_in_scope": 277393.76323851204
+  },
+  {
+   "city": "Gainesville, FL",
+   "mean": 403359.0887347088,
+   "median": 350000.0,
+   "gap_pct": 15.24545392420251,
+   "sales": 5477,
+   "max_price": 39502000,
+   "sales_over_max": 2,
+   "mean_without_top": 396219.08856829803,
+   "mean_in_scope": 394709.4216206329
+  },
+  {
+   "city": "Ann Arbor, MI",
+   "mean": 656991.9867593512,
+   "median": 571000.0,
+   "gap_pct": 15.059892602338218,
+   "sales": 3021,
+   "max_price": 12800000,
+   "sales_over_max": 2,
+   "mean_without_top": 652971.1231788079,
+   "mean_in_scope": 653387.5610242767
+  },
+  {
+   "city": "Iowa City, IA",
+   "mean": 389733.9916186485,
+   "median": 342000.0,
+   "gap_pct": 13.957307490832902,
+   "sales": 1909,
+   "max_price": 1900000,
+   "sales_over_max": 0,
+   "mean_without_top": 388942.44758909853,
+   "mean_in_scope": 389733.9916186485
+  },
+  {
+   "city": "Chapel Hill, NC",
+   "mean": 837117.0795287187,
+   "median": 735000.0,
+   "gap_pct": 13.893480207988942,
+   "sales": 2716,
+   "max_price": 6625000,
+   "sales_over_max": 8,
+   "mean_without_top": 834985.2626151013,
+   "mean_in_scope": 823824.2099815157
+  },
+  {
+   "city": "Madison, WI",
+   "mean": 477144.4426002766,
+   "median": 421000.0,
+   "gap_pct": 13.335972114079956,
+   "sales": 5061,
+   "max_price": 3869500,
+   "sales_over_max": 0,
+   "mean_without_top": 476474.0166007905,
+   "mean_in_scope": 477144.4426002766
+  },
+  {
+   "city": "Newberry, FL",
+   "mean": 497059.6118421053,
+   "median": 439995.0,
+   "gap_pct": 12.96937734340283,
+   "sales": 152,
+   "max_price": 1903431,
+   "sales_over_max": 0,
+   "mean_without_top": 487745.8940397351,
+   "mean_in_scope": 497059.6118421053
+  },
+  {
+   "city": "State College, PA",
+   "mean": 473504.1547002221,
+   "median": 430000.0,
+   "gap_pct": 10.117245279121413,
+   "sales": 1351,
+   "max_price": 3500000,
+   "sales_over_max": 0,
+   "mean_without_top": 471262.3059259259,
+   "mean_in_scope": 474550.1580118694
+  },
+  {
+   "city": "Davis, CA",
+   "mean": 976896.1424017004,
+   "median": 889000.0,
+   "gap_pct": 9.887080135174395,
+   "sales": 941,
+   "max_price": 4120000,
+   "sales_over_max": 0,
+   "mean_without_top": 973552.414893617,
+   "mean_in_scope": 976896.1424017004
+  },
+  {
+   "city": "West Lafayette, IN",
+   "mean": 416652.0936497755,
+   "median": 379900.0,
+   "gap_pct": 9.67414942084114,
+   "sales": 1559,
+   "max_price": 4200000,
+   "sales_over_max": 0,
+   "mean_without_top": 414223.757381258,
+   "mean_in_scope": 416652.0936497755
+  },
+  {
+   "city": "Pittsboro, NC",
+   "mean": 954456.8478260869,
+   "median": 876985.5,
+   "gap_pct": 8.83382311635562,
+   "sales": 92,
+   "max_price": 1793931,
+   "sales_over_max": 0,
+   "mean_without_top": 945231.8571428572,
+   "mean_in_scope": 954456.8478260869
+  },
+  {
+   "city": "Lafayette, IN",
+   "mean": 282796.6627412496,
+   "median": 260000.0,
+   "gap_pct": 8.767947208172924,
+   "sales": 3057,
+   "max_price": 1350000,
+   "sales_over_max": 0,
+   "mean_without_top": 282447.4469895288,
+   "mean_in_scope": 283162.2495905667
+  },
+  {
+   "city": "Urbana, IL",
+   "mean": 246548.81167108755,
+   "median": 229900.0,
+   "gap_pct": 7.241762362369529,
+   "sales": 1131,
+   "max_price": 2400000,
+   "sales_over_max": 0,
+   "mean_without_top": 244643.10265486725,
+   "mean_in_scope": 246548.81167108755
+  },
+  {
+   "city": "Savoy, IL",
+   "mean": 420053.16194331984,
+   "median": 402700.0,
+   "gap_pct": 4.309203363128839,
+   "sales": 247,
+   "max_price": 1175000,
+   "sales_over_max": 0,
+   "mean_without_top": 416984.27235772356,
+   "mean_in_scope": 420053.16194331984
+  },
+  {
+   "city": "Carrboro, NC",
+   "mean": 612494.6586538461,
+   "median": 601250.0,
+   "gap_pct": 1.8702134975211855,
+   "sales": 208,
+   "max_price": 2400000,
+   "sales_over_max": 0,
+   "mean_without_top": 603859.3671497585,
+   "mean_in_scope": 621410.1463414634
+  }
+ ]
+}

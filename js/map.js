@@ -62,7 +62,7 @@
 
   var map, renderer, dotLayer, campusMarker, tooltip, hovered;
 
-  function theme() { return 'light'; }  // the site is light mode only
+  function theme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
 
   function getJson(file) {
     return fetch(DATA_DIR + file).then(function (res) {
@@ -415,6 +415,11 @@
     window.addEventListener('hashchange', function () {
       var slug = location.hash.slice(1);
       if (state.manifest && state.campus && slug !== state.campus.slug) selectCampus(slug);
+    });
+    window.addEventListener('themechange', function () {
+      if (!state.campus) return;
+      drawLegend();
+      if (state.points && state.points.campus === state.campus.slug) drawDots();
     });
   }
 

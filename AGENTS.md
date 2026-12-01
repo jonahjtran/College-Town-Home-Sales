@@ -26,7 +26,7 @@ Turn the site into a detailed case study report paired with the interactives. Re
 6. **Side-by-side comparison.** Select two campus areas or cities and compare at least median sale price and number of sales.
 7. **Sortable table.** Results table sorts when a column header is clicked.
 8. **Responsive layout.** Layout, charts and controls adapt to desktop, tablet and phone. No sideways scrolling on a phone.
-9. **Light and dark modes.** The assignment requires a toggle between light and dark modes. DECISION (user, 2026-12-01): the site is light mode only for now, so this item is intentionally not implemented. Do not re-add dark mode unless asked, and remind me this item is graded.
+9. **Light and dark modes.** A toggle switches modes. Charts, map and controls stay readable in both. (Dark mode was removed on 2026-12-01 and restored the same week by the user, now with a toggle button in the header, js/theme.js, and the choice remembered in localStorage.)
 10. **Data and methods section.** States the price rule, how days on market is computed, how missing values are handled, and cites the dataset. Q1 to Q10 must use at least three different chart types (e.g. bar, line, scatter, histogram, box plot, slope chart).
 
 ### Analysis rules (apply to every question unless the question says otherwise)
@@ -70,7 +70,7 @@ The site must look like a finished, professional product, not a first draft. Gra
 2. **Color palette.** A small, defined set of colors (CSS variables), used consistently across charts, map and controls. When an answer is one city or a few (e.g. Q1, Q7, Q8), highlight them in an accent color and keep the rest in a quieter color.
 3. **Layout and spacing.** Consistent spacing, aligned elements, clearly separated sections. Nothing cramped or scattered.
 4. **Controls and interactive details.** Controls are styled to match the site, not plain browser defaults. Sortable column headers use proper icons (not text arrow characters) and show which column is sorted and in which direction. Buttons and controls have hover states and a visible keyboard focus.
-5. **Chart finish.** Every chart has a title and axis labels. Numbers are formatted ($410,000 and 7.6%, never 410000 or 0.0755). Labels never overlap or get cut off. Tooltips match the site's style. Charts are light mode only (see feature 9).
+5. **Chart finish.** Every chart has a title and axis labels. Numbers are formatted ($410,000 and 7.6%, never 410000 or 0.0755). Labels never overlap or get cut off. Tooltips match the site's style. Charts follow the light/dark theme.
 6. **Finishing touches.** A loading message while data loads, a friendly message when filters match no sales, a real page title in the browser tab, consistent wording and capitalization, and no leftover template or placeholder text.
 7. **Design rounds.** After the first working version, improve the design over at least three rounds. Each round is its own commit or pull request with a short description of what changed, so the rounds are visible in the history. Don't commit or open a PR without my go-ahead; propose the round and its description first.
 
@@ -81,4 +81,4 @@ Applies to every Q1 to Q10 section and the Insights. Use the McKinsey *format*, 
 - **Numbered exhibits.** Each chart is an "Exhibit" with a bold descriptive title, a unit subtitle (e.g. "Median sale price, USD"), and a "Source:" line citing the dataset plus the rule used (price scope, days on market, etc.) and the number of sales (n).
 - **Clean charts.** Minimal gridlines, no chart borders or 3D, direct data labels on bars or points instead of heavy legends, sorted bars (usually descending), answer city or cities in the orange accent and all others in a quiet pastel or neutral. Callout annotation for the key value.
 - **Layout.** Generous white space, thin rule lines between sections, left-aligned text, a consistent grid. Short sentences, parallel structure, sentence-case headings.
-- **Palette: orange plus pastels.** Define as CSS variables (light mode only, see feature 9). Orange is the single accent for highlighted answers and key controls. Pastels (soft peach, sand, sage, powder blue, lavender) and warm grays are for secondary series and backgrounds. Keep text contrast readable in both themes, and never rely on color alone (use labels too).
+- **Palette: orange plus pastels.** Define as CSS variables with light and dark variants (the dark set is in :root[data-theme="dark"]). Orange is the single accent for highlighted answers and key controls. Pastels (soft peach, sand, sage, powder blue, lavender) and warm grays are for secondary series and backgrounds. Keep text contrast readable in both themes, and never rely on color alone (use labels too).

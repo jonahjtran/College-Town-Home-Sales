@@ -1,4 +1,5 @@
-/* Colors are defined once here (the site is light mode only) and used by role everywhere else. */
+/* Colors are defined once here, for light and dark, and used by role everywhere else.
+   The dark set applies when <html data-theme="dark"> is set by the toggle (see js/theme.js). */
 :root {
   color-scheme: light;
   --page: #f5ecdc;
@@ -24,6 +25,29 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-head: "Source Serif 4", Georgia, serif;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #14110d;
+  --surface: #1e1a15;
+  --ink: #f3ece0;
+  --ink-2: #d2c7b3;
+  --ink-3: #a89c86;
+  --line: #332c23;
+  --line-strong: #463d30;
+  --accent: #3987e5;
+  --accent-ink: #0b0b0b;
+  --focus: #6da7ec;
+  --series: #3987e5;
+  --series-wash: #1a3f73;
+  --hover-wash: rgba(255, 255, 255, 0.06);
+  --shadow: none;
+  --orange: #ff8a3d;
+  --orange-ink: #ffa566;
+  --orange-wash: #3a2616;
+  --pastel: #44596a;
+  --pastel-2: #4b4439;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
@@ -42,6 +66,7 @@ body {
 }
 
 /* Header */
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .site-header {
   background: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -59,6 +84,29 @@ h2 {
   font-size: 1.0625rem;
   line-height: 1.3;
 }
+
+/* Light and dark toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: var(--hover-wash); color: var(--ink); }
+.theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.theme-toggle svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (max-width: 30rem) { .theme-toggle .theme-text { display: none; } .theme-toggle { padding: 0 0.5rem; } }
 
 /* Controls */
 .controls {
@@ -242,8 +290,9 @@ select:focus-visible,
   color: var(--ink-2);
 }
 
-/* Tone the street map down so the dots carry the color. */
+/* Tone the street map down so the dots carry the color. In dark mode it is also inverted. */
 .leaflet-tile-pane { filter: grayscale(1) contrast(0.85) brightness(1.06); }
+:root[data-theme="dark"] .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(1.7) contrast(0.8); }
 
 /* Campus marker */
 .campus-pin {
@@ -555,6 +604,7 @@ td.muted { color: var(--ink-3); text-align: center; }
 .hbar-row.is-answer .hbar-bar { background: var(--orange); }
 .hbar-row.is-answer .hbar-value { color: var(--orange-ink); }
 .hbar-row.is-answer .hbar-value.inside { color: #fff; }
+:root[data-theme="dark"] .hbar-row.is-answer .hbar-value.inside { color: #14110d; }
 .hbar-row:hover .hbar-bar,
 .hbar-row:focus-visible .hbar-bar { filter: brightness(0.93); }
 .hbar-row:focus-visible .hbar-track,
@@ -571,6 +621,7 @@ td.muted { color: var(--ink-3); text-align: center; }
 .hbar-ticks span { position: absolute; transform: translateX(-50%); }
 .hbar-ticks span:first-child { transform: none; }
 .hbar-ticks span:last-child { transform: translateX(-100%); }
+.dumbbell .hbar-ticks span:last-child { transform: translateX(-50%); }
 .hbar-axis-x {
   grid-column: 2;
   color: var(--ink-3);
@@ -583,6 +634,73 @@ td.muted { color: var(--ink-3); text-align: center; }
   .hbar { grid-template-columns: minmax(5.25rem, 6.5rem) minmax(0, 1fr); }
   .hbar-label { font-size: 0.75rem; padding-right: 0.5rem; }
   .hbar-value { font-size: 0.75rem; }
+}
+
+/* Dot plot (Q2): median dot, mean diamond, a line for the gap, and the gap in a third column */
+.dumbbell { grid-template-columns: minmax(6.5rem, 10.5rem) minmax(0, 1fr) 3.5rem; }
+.hbar-col3 { grid-column: 3; text-align: right; }
+.dumbbell-key {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.key-median, .key-mean {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.375rem;
+  background: var(--accent);
+}
+.key-median { border-radius: 50%; }
+.key-mean { background: var(--ink-3); transform: rotate(45deg) scale(0.9); }
+.db-link {
+  position: absolute;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--pastel);
+}
+.db-median, .db-mean {
+  position: absolute;
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: -0.375rem 0 0 -0.375rem;
+}
+.db-median { border-radius: 50%; background: var(--accent); }
+.db-mean { background: var(--ink-3); transform: rotate(45deg) scale(0.85); }
+.db-val {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-3);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.db-val-left { transform: translate(calc(-100% - 0.625rem), -50%); }
+.db-val-right { margin-left: 0.625rem; }
+.db-gap {
+  grid-column: 3;
+  text-align: right;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.hbar-row.is-answer .db-link { background: var(--orange); }
+.hbar-row.is-answer .db-mean { background: var(--orange); }
+.hbar-row.is-answer .db-gap { color: var(--orange-ink); font-weight: 700; }
+.hbar-row.is-answer .db-val { color: var(--ink); font-weight: 600; }
+.hbar-row:hover .db-link,
+.hbar-row:focus-visible .db-link { filter: brightness(0.93); }
+.hbar-row:focus-visible .db-gap { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 30rem) {
+  .dumbbell { grid-template-columns: minmax(5.25rem, 6.5rem) minmax(0, 1fr) 2.75rem; }
+  .db-val { display: none; }
+  .db-gap { font-size: 0.75rem; }
 }
 
 /* Notes and footer */
