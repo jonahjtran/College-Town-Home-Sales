@@ -11,17 +11,20 @@
   <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
         integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/site.css">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"
           integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
   <script defer src="js/chart.js"></script>
   <script defer src="js/map.js"></script>
+  <script defer src="js/report.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
       <h1>College-Town Home Sales</h1>
-      <p class="lede">Where homes sold around 11 university campuses, and what they sold for.</p>
     </div>
   </header>
 
@@ -115,6 +118,32 @@
       <ul id="notes-list">
         <li>Each dot is one completed sale. Hover over or tap a dot for its details.</li>
       </ul>
+    </section>
+
+    <section class="report" aria-labelledby="q1-title">
+      <p class="report-kicker">Case study</p>
+      <article class="question" id="q1">
+        <header class="q-head">
+          <span class="q-label">Q1</span>
+          <h2 id="q1-title" class="q-title">Loading the answer…</h2>
+        </header>
+        <p class="q-question">Which city has the highest median sale price? Show the median sale price of every city.</p>
+        <div class="q-answer" id="q1-answer" aria-live="polite"></div>
+        <figure class="exhibit">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 1</span>
+            <strong class="exhibit-title">Median sale price by city</strong>
+            <span class="exhibit-sub">US dollars, sales priced $10,000 to $5,000,000</span>
+          </figcaption>
+          <div class="hbar" id="q1-chart" role="img" aria-label="Bar chart of median sale price for each of 18 cities"></div>
+          <div class="chart-tip" id="q1-tip" hidden></div>
+          <p class="exhibit-source" id="q1-source"></p>
+        </figure>
+        <details class="chart-table">
+          <summary>Show these numbers as a table</summary>
+          <div class="table-scroll" id="q1-table"></div>
+        </details>
+      </article>
     </section>
   </main>
 

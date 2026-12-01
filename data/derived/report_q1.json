@@ -1,0 +1,103 @@
+{
+ "rule": {
+  "price_min": 10000,
+  "price_max": 5000000
+ },
+ "rows_used": 35371,
+ "rows_total": 35442,
+ "winners": [
+  "Davis, CA"
+ ],
+ "cities": [
+  {
+   "city": "Davis, CA",
+   "median": 889000.0,
+   "sales": 941
+  },
+  {
+   "city": "Pittsboro, NC",
+   "median": 876985.5,
+   "sales": 92
+  },
+  {
+   "city": "Chapel Hill, NC",
+   "median": 734000.0,
+   "sales": 2705
+  },
+  {
+   "city": "Charlottesville, VA",
+   "median": 613000.0,
+   "sales": 2759
+  },
+  {
+   "city": "Middleton, WI",
+   "median": 611000.0,
+   "sales": 645
+  },
+  {
+   "city": "Carrboro, NC",
+   "median": 605000.0,
+   "sales": 205
+  },
+  {
+   "city": "Ann Arbor, MI",
+   "median": 572000.0,
+   "sales": 3007
+  },
+  {
+   "city": "Newberry, FL",
+   "median": 439995.0,
+   "sales": 152
+  },
+  {
+   "city": "State College, PA",
+   "median": 430000.0,
+   "sales": 1348
+  },
+  {
+   "city": "Madison, WI",
+   "median": 421000.0,
+   "sales": 5061
+  },
+  {
+   "city": "Savoy, IL",
+   "median": 402700.0,
+   "sales": 247
+  },
+  {
+   "city": "West Lafayette, IN",
+   "median": 379900.0,
+   "sales": 1559
+  },
+  {
+   "city": "Athens, GA",
+   "median": 370000.0,
+   "sales": 2805
+  },
+  {
+   "city": "Gainesville, FL",
+   "median": 350000.0,
+   "sales": 5467
+  },
+  {
+   "city": "Iowa City, IA",
+   "median": 342000.0,
+   "sales": 1909
+  },
+  {
+   "city": "Lafayette, IN",
+   "median": 260000.0,
+   "sales": 3053
+  },
+  {
+   "city": "Champaign, IL",
+   "median": 240000.0,
+   "sales": 2285
+  },
+  {
+   "city": "Urbana, IL",
+   "median": 229900.0,
+   "sales": 1131
+  }
+ ]
+}

@@ -21,8 +21,7 @@
   // Upper edges, in miles, of the first four distance groups. The fifth has no upper edge.
   var MILE_BREAKS = [1, 2, 3, 5];
 
-  var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-  var fmtInt = new Intl.NumberFormat('en-US');
+    var fmtInt = new Intl.NumberFormat('en-US');
   var fmtUsd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
   var el = {
@@ -63,7 +62,7 @@
 
   var map, renderer, dotLayer, campusMarker, tooltip, hovered;
 
-  function theme() { return darkQuery.matches ? 'dark' : 'light'; }
+  function theme() { return 'light'; }  // the site is light mode only
 
   function getJson(file) {
     return fetch(DATA_DIR + file).then(function (res) {
@@ -416,11 +415,6 @@
     window.addEventListener('hashchange', function () {
       var slug = location.hash.slice(1);
       if (state.manifest && state.campus && slug !== state.campus.slug) selectCampus(slug);
-    });
-    darkQuery.addEventListener('change', function () {
-      if (!state.campus) return;
-      drawLegend();
-      if (state.points && state.points.campus === state.campus.slug) drawDots();
     });
   }
 
