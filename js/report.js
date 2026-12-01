@@ -247,6 +247,12 @@
         document.getElementById(titleId).textContent = 'The ' + name + ' answer could not be loaded. Please refresh the page.';
       });
   }
+  function setAll(open) {
+    Array.prototype.forEach.call(document.querySelectorAll('details.question'), function (d) { d.open = open; });
+  }
+  document.getElementById('expand-all').addEventListener('click', function () { setAll(true); });
+  document.getElementById('collapse-all').addEventListener('click', function () { setAll(false); });
+
   load('data/derived/report_q1.json', q1, 'q1-title', 'Q1');
   load('data/derived/report_q2.json', q2, 'q2-title', 'Q2');
 })();

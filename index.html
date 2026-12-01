@@ -136,12 +136,19 @@
     </section>
 
     <section class="report" aria-labelledby="q1-title">
-      <p class="report-kicker">Case study</p>
-      <article class="question" id="q1">
-        <header class="q-head">
+      <div class="report-bar">
+        <p class="report-kicker">Case study</p>
+        <div class="report-actions">
+          <button type="button" class="text-button" id="expand-all">Expand all</button>
+          <button type="button" class="text-button" id="collapse-all">Minimize all</button>
+        </div>
+      </div>
+      <details class="question" id="q1" open>
+        <summary class="q-head">
           <span class="q-label">Q1</span>
           <h2 id="q1-title" class="q-title">Loading the answer…</h2>
-        </header>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
         <p class="q-question">Which city has the highest median sale price? Show the median sale price of every city.</p>
         <div class="q-answer" id="q1-answer" aria-live="polite"></div>
         <figure class="exhibit">
@@ -158,13 +165,14 @@
           <summary>Show these numbers as a table</summary>
           <div class="table-scroll" id="q1-table"></div>
         </details>
-      </article>
+      </details>
 
-      <article class="question" id="q2">
-        <header class="q-head">
+      <details class="question" id="q2" open>
+        <summary class="q-head">
           <span class="q-label">Q2</span>
           <h2 id="q2-title" class="q-title">Loading the answer…</h2>
-        </header>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
         <p class="q-question">Using all rows (no price rule), which city's mean sale price is furthest above its median, as a percent of the median? Show the mean and median of every city, and explain what causes the largest gap.</p>
         <div class="q-answer" id="q2-answer" aria-live="polite"></div>
         <figure class="exhibit">
@@ -185,7 +193,7 @@
           <summary>Show these numbers as a table</summary>
           <div class="table-scroll" id="q2-table"></div>
         </details>
-      </article>
+      </details>
     </section>
   </main>
 
