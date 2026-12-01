@@ -1,13 +1,13 @@
 /* Colors are defined once here (the site is light mode only) and used by role everywhere else. */
 :root {
   color-scheme: light;
-  --page: #f9f9f7;
-  --surface: #ffffff;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --ink-3: #6f6e69;
-  --line: #e1e0d9;
-  --line-strong: #c3c2b7;
+  --page: #f5ecdc;
+  --surface: #fffaf0;
+  --ink: #1f1a14;
+  --ink-2: #4f4333;
+  --ink-3: #6b5d47;
+  --line: #e2d5bb;
+  --line-strong: #c9b998;
   --accent: #1c5cab;
   --accent-ink: #ffffff;
   --focus: #2a78d6;
@@ -18,9 +18,9 @@
   /* Report palette: one orange accent for answers, pastels for everything else */
   --orange: #d9580b;
   --orange-ink: #b34700;
-  --orange-wash: #fde8d6;
-  --pastel: #c6d8e3;
-  --pastel-2: #e6dccb;
+  --orange-wash: #fbdfc4;
+  --pastel: #b7cfe3;
+  --pastel-2: #ecdfc6;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-head: "Source Serif 4", Georgia, serif;
 }
