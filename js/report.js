@@ -521,6 +521,69 @@
     }));
   }
 
+  function q6(data) {
+    var rows = data.campuses;                        // highest burden first
+    var byName = {};
+    rows.forEach(function (c) { byName[c.campus] = c; });
+    var hi = data.highest.map(function (n) { return byName[n]; });
+    var lo = data.lowest.map(function (n) { return byName[n]; });
+    function p2(v) { return v.toFixed(2) + '%'; }
+    function nm(c) { return c.short; }
+
+    document.getElementById('q6-title').textContent = joinList(hi.map(nm)) + ' has the highest tax burden at ' + p2(hi[0].pct) +
+      ' of sale price; ' + joinList(lo.map(nm)) + ' has the lowest at ' + p2(lo[0].pct);
+
+    var ans = document.getElementById('q6-answer');
+    ans.textContent = '';
+    ans.appendChild(el('p', '', joinList(hi.map(nm)) + ' has the highest tax burden: ' + usd(hi[0].tax_total) + ' of annual property tax on ' + usd(hi[0].price_total) +
+      ' of sales, or ' + p2(hi[0].pct) + '. ' + joinList(lo.map(nm)) + ' has the lowest, at ' + p2(lo[0].pct) + ' (' + usd(lo[0].tax_total) + ' on ' + usd(lo[0].price_total) + ').'));
+    var ul = el('ul');
+    ul.appendChild(el('li', '', 'The highest burden is ' + (hi[0].pct / lo[0].pct).toFixed(1) + ' times the lowest, a spread of ' + (hi[0].pct - lo[0].pct).toFixed(2) + ' percentage points.'));
+    var dropped = data.dropped_missing + data.dropped_zero + data.dropped_high;
+    ul.appendChild(el('li', '', 'Burden is total tax divided by total sale price for each campus area. ' + fmtInt.format(dropped) + ' of ' + fmtInt.format(data.rows_valid_price) +
+      ' sales are left out: ' + fmtInt.format(data.dropped_missing) + ' with no tax amount, ' + fmtInt.format(data.dropped_zero) + ' with a tax of zero, and ' + fmtInt.format(data.dropped_high) +
+      ' with a tax of 10% or more of the sale price, including one bill of ' + usd(data.dropped_max_tax) + '.'));
+    ans.appendChild(ul);
+
+    var AX = 2.5;
+    var chart = document.getElementById('q6-chart');
+    var finish = frame(chart, rows.length, AX, 0.5, function (u) { return String(u) + '%'; }, 'Annual property tax as a percent of sale price', 'Campus area');
+    var items = [];
+    rows.forEach(function (c, i) {
+      var isHi = data.highest.indexOf(c.campus) >= 0, isLo = data.lowest.indexOf(c.campus) >= 0;
+      var row = el('div', 'hbar-row' + (isHi ? ' is-answer' : '') + (isLo ? ' is-down' : ''));
+      row.tabIndex = 0;
+      row.setAttribute('aria-label', c.short + ': tax is ' + p2(c.pct) + ' of sale price');
+      var label = el('div', 'hbar-label', c.short);
+      var track = el('div', 'hbar-track');
+      var x = c.pct / AX * 100;
+      var stem = el('div', 'lp-stem');
+      stem.style.width = x + '%';
+      var dot = el('div', 'lp-dot');
+      dot.style.left = x + '%';
+      var val = el('span', 'hbar-value', p2(c.pct));
+      val.style.left = x + '%';
+      val.style.marginLeft = '0.875rem';
+      [stem, dot, val].forEach(function (n) { track.appendChild(n); });
+      row.appendChild(label);
+      row.appendChild(track);
+      chart.appendChild(row);
+      label.style.gridRow = track.style.gridRow = String(i + 2);
+      items.push({ row: row, anchor: dot, title: c.campus,
+                   lines: [['Tax as a share of price', p2(c.pct)], ['Total annual tax', usd(c.tax_total)], ['Total sale price', usd(c.price_total)], ['Sales used', fmtInt.format(c.sales)]] });
+    });
+    finish();
+    attachTips(chart.parentNode, document.getElementById('q6-tip'), items);
+
+    document.getElementById('q6-source').textContent =
+      'Source: College-town home sales dataset, version 1.0 (2026). Sales priced $10,000 to $5,000,000 inclusive with a tax amount above $0 and below 10% of the sale price (n = ' +
+      fmtInt.format(data.rows_used) + ' of ' + fmtInt.format(data.rows_valid_price) + '). Burden = sum of tax_annual_amount \u00f7 sum of sale_price. Campus area is the nearest campus.';
+
+    fillTable('q6-table', ['Campus area', 'Tax as % of price', 'Total annual tax', 'Total sale price', 'Sales used'], rows.map(function (c) {
+      return [c.campus, p2(c.pct), usd(c.tax_total), usd(c.price_total), fmtInt.format(c.sales)];
+    }));
+  }
+
   function load(file, draw, titleId, name) {
     fetch(file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -540,4 +603,5 @@
   load('data/derived/report_q3.json', q3, 'q3-title', 'Q3');
   load('data/derived/report_q4.json', q4, 'q4-title', 'Q4');
   load('data/derived/report_q5.json', q5, 'q5-title', 'Q5');
+  load('data/derived/report_q6.json', q6, 'q6-title', 'Q6');
 })();

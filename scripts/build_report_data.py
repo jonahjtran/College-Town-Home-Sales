@@ -15,12 +15,15 @@ Writes to data/derived/:
     report_q3.json   rank of every city by mean sale price, with all rows and with the price rule
     report_q4.json   median sale price of every campus area in 2024 and 2025, and the percent change
     report_q5.json   days on market of every campus area: median, quartiles, whiskers and outliers
+    report_q6.json   annual property tax as a percent of total sale price, per campus area
 
 Rules (the assignment's analysis rules, following docs/data_description_sheet.md):
 
   * Price scope: sale_price from $10,000 to $5,000,000, inclusive.
   * City means "city, state" together (18 values), for example "Champaign, IL".
   * Days on market = contract_date - list_date in days, only on rows with both dates (blank is not zero).
+  * Q6 keeps rows with a valid price and 0 < tax_annual_amount < 10% of sale_price (a few tax
+    amounts are obvious errors, one is $1,000,000,000), then sums tax and price per campus area.
   * Year comes from sale_date. Q4 compares 2024 with 2025.
   * The median is used unless a question asks for the mean.
   * Q2 uses all rows, with no price rule. Q3 ranks with all rows and again with the rule.
@@ -204,6 +207,39 @@ def q5(df):
     }
 
 
+def q6(df):
+    """Total annual tax as a percent of total sale price, per campus area."""
+    v = valid_price(df)
+    tax = v["tax_annual_amount"]
+    keep = v[(tax > 0) & (tax < 0.10 * v["sale_price"])]
+    rows = []
+    for campus, g in keep.groupby("university"):
+        t, p = float(g["tax_annual_amount"].sum()), float(g["sale_price"].sum())
+        rows.append({
+            "campus": campus,
+            "short": short_campus(campus),
+            "tax_total": t,
+            "price_total": p,
+            "pct": t / p * 100,
+            "sales": int(len(g)),
+        })
+    rows.sort(key=lambda r: (-r["pct"], r["campus"]))
+    hi, lo = rows[0]["pct"], rows[-1]["pct"]
+    dropped = v[~v.index.isin(keep.index)]
+    return {
+        "rule": {"price_min": PRICE_MIN, "price_max": PRICE_MAX, "tax_max_share": 0.10},
+        "rows_valid_price": int(len(v)),
+        "rows_used": int(len(keep)),
+        "dropped_missing": int(tax.isna().sum()),
+        "dropped_zero": int((tax <= 0).sum()),
+        "dropped_high": int((tax >= 0.10 * v["sale_price"]).sum()),
+        "dropped_max_tax": float(dropped["tax_annual_amount"].max()),
+        "highest": [r["campus"] for r in rows if r["pct"] == hi],
+        "lowest": [r["campus"] for r in rows if r["pct"] == lo],
+        "campuses": rows,
+    }
+
+
 def main():
     df = load()
     write("report_q1.json", q1(df))
@@ -211,6 +247,7 @@ def main():
     write("report_q3.json", q3(df))
     write("report_q4.json", q4(df))
     write("report_q5.json", q5(df))
+    write("report_q6.json", q6(df))
 
 
 if __name__ == "__main__":

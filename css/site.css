@@ -876,6 +876,39 @@ td.muted { color: var(--ink-3); text-align: center; }
 .key-outlier { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); opacity: 0.6; }
 .dumbbell-key { flex-wrap: wrap; gap: 0.25rem 1rem; }
 
+/* Lollipop chart (Q6): a thin stem from zero and a dot at the value */
+.lollipop { grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr); }
+.lp-stem {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--pastel);
+}
+.lp-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: -0.4375rem 0 0 -0.4375rem;
+  border-radius: 50%;
+  background: var(--pastel);
+  border: 2px solid var(--line-strong);
+}
+.lollipop .hbar-row.is-answer .lp-stem { background: var(--orange); }
+.lollipop .hbar-row.is-answer .lp-dot { background: var(--orange); border-color: var(--orange); }
+.lollipop .hbar-row.is-down .lp-stem { background: var(--accent); }
+.lollipop .hbar-row.is-down .lp-dot { background: var(--accent); border-color: var(--accent); }
+.lollipop .hbar-row.is-down .hbar-label { color: var(--ink); font-weight: 700; }
+.lollipop .hbar-row.is-down .hbar-value { color: var(--accent); }
+:root[data-theme="dark"] .lollipop .hbar-row.is-down .hbar-value { color: #86b6ef; }
+.lollipop .hbar-row:hover .lp-dot,
+.lollipop .hbar-row:focus-visible .lp-dot { transform: scale(1.15); }
+@media (max-width: 30rem) {
+  .lollipop { grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr); }
+}
+
 /* Notes and footer */
 .notes { margin: 1.5rem 0 0; }
 .notes ul {

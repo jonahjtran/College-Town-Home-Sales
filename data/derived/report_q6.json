@@ -1,0 +1,109 @@
+{
+ "rule": {
+  "price_min": 10000,
+  "price_max": 5000000,
+  "tax_max_share": 0.1
+ },
+ "rows_valid_price": 35371,
+ "rows_used": 34683,
+ "dropped_missing": 590,
+ "dropped_zero": 11,
+ "dropped_high": 87,
+ "dropped_max_tax": 1000000000.0,
+ "highest": [
+  "University of Illinois Urbana-Champaign"
+ ],
+ "lowest": [
+  "Purdue University"
+ ],
+ "campuses": [
+  {
+   "campus": "University of Illinois Urbana-Champaign",
+   "short": "Illinois Urbana-Champaign",
+   "tax_total": 19456633.0,
+   "price_total": 1008225786.0,
+   "pct": 1.9297892664689298,
+   "sales": 3636
+  },
+  {
+   "campus": "University of Michigan",
+   "short": "Michigan",
+   "tax_total": 29238330.0,
+   "price_total": 1930761583.0,
+   "pct": 1.5143418150349637,
+   "sales": 2966
+  },
+  {
+   "campus": "University of Wisconsin-Madison",
+   "short": "Wisconsin-Madison",
+   "tax_total": 40307653.0,
+   "price_total": 2810010038.0,
+   "pct": 1.4344309256876753,
+   "sales": 5582
+  },
+  {
+   "campus": "The University of Iowa",
+   "short": "Iowa",
+   "tax_total": 10136022.0,
+   "price_total": 743991690.0,
+   "pct": 1.3623837653347983,
+   "sales": 1908
+  },
+  {
+   "campus": "University of Florida",
+   "short": "Florida",
+   "tax_total": 26482946.0,
+   "price_total": 2194169195.0,
+   "pct": 1.2069691827024305,
+   "sales": 5506
+  },
+  {
+   "campus": "University of California, Davis",
+   "short": "California, Davis",
+   "tax_total": 10084922.0,
+   "price_total": 901766620.0,
+   "pct": 1.1183516639815299,
+   "sales": 925
+  },
+  {
+   "campus": "The Pennsylvania State University",
+   "short": "Pennsylvania State",
+   "tax_total": 6795791.0,
+   "price_total": 632902325.0,
+   "pct": 1.073750361084548,
+   "sales": 1335
+  },
+  {
+   "campus": "University of Georgia",
+   "short": "Georgia",
+   "tax_total": 10514026.0,
+   "price_total": 1271822826.0,
+   "pct": 0.8266895187805036,
+   "sales": 2789
+  },
+  {
+   "campus": "The University of North Carolina at Chapel Hill",
+   "short": "North Carolina at Chapel Hill",
+   "tax_total": 18572061.0,
+   "price_total": 2380212954.0,
+   "pct": 0.7802688817733406,
+   "sales": 2921
+  },
+  {
+   "campus": "University of Virginia",
+   "short": "Virginia",
+   "tax_total": 15771539.0,
+   "price_total": 2054803788.0,
+   "pct": 0.7675447695836154,
+   "sales": 2710
+  },
+  {
+   "campus": "Purdue University",
+   "short": "Purdue",
+   "tax_total": 8969536.0,
+   "price_total": 1423523850.0,
+   "pct": 0.6300938336930568,
+   "sales": 4405
+  }
+ ]
+}
