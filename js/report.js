@@ -70,7 +70,9 @@
   }
 
   /* The plot area shared by both charts: gridlines, tick labels and axis titles. */
-  function frame(chart, nRows, max, step, tickFmt, axisTitle, yTitle, thirdTitle) {
+  function frame(chart, nRows, max, step, tickFmt, axisTitle, yTitle, thirdTitle, min) {
+    min = min || 0;
+    var span = max - min;
     chart.textContent = '';
     chart.style.setProperty('--rows', nRows);
     var head = el('div', 'hbar-axis-y', yTitle);
@@ -82,18 +84,18 @@
       chart.appendChild(h3);
     }
     var grid = el('div', 'hbar-grid');
-    for (var t = 0; t <= max; t += step) {
+    for (var t = min; t <= max; t += step) {
       var line = el('span');
-      line.style.left = (t / max * 100) + '%';
+      line.style.left = ((t - min) / span * 100) + '%';
       if (t === 0) line.style.borderLeftColor = 'var(--line-strong)';
       grid.appendChild(line);
     }
     chart.appendChild(grid);
     return function finish() {
       var ticks = el('div', 'hbar-ticks');
-      for (var u = 0; u <= max; u += step) {
+      for (var u = min; u <= max; u += step) {
         var tk = el('span', '', tickFmt(u));
-        tk.style.left = (u / max * 100) + '%';
+        tk.style.left = ((u - min) / span * 100) + '%';
         ticks.appendChild(tk);
       }
       ticks.style.gridRow = String(nRows + 2);
@@ -349,6 +351,82 @@
     }));
   }
 
+  function q4(data) {
+    var rows = data.campuses;                       // sorted by change, largest increase first
+    var winners = data.largest_increase;
+    var falls = rows.filter(function (c) { return c.pct_change < 0; });
+    var rises = rows.filter(function (c) { return c.pct_change >= 0; });
+    function sgn(v) { return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(1) + '%'; }
+    function nm(c) { return c.short; }
+    var top = rows[0];
+    var small = rows.slice().sort(function (a, b) { return Math.min(a.sales_2024, a.sales_2025) - Math.min(b.sales_2024, b.sales_2025); })[0];
+
+    document.getElementById('q4-title').textContent =
+      joinList(rows.filter(function (c) { return winners.indexOf(c.campus) >= 0; }).map(nm)) +
+      (winners.length > 1 ? ' tie for' : ' has') + ' the largest increase in median sale price, at ' + sgn(top.pct_change);
+
+    var ans = document.getElementById('q4-answer');
+    ans.textContent = '';
+    ans.appendChild(el('p', '', nm(top) + ' rose ' + pct(top.pct_change) + ' from 2024 to 2025, the largest increase of the ' + rows.length +
+      ' campus areas (median ' + usd(top.median_2024) + ' to ' + usd(top.median_2025) + '). ' +
+      (falls.length ? (['No', 'One', 'Two', 'Three', 'Four', 'Five'][falls.length] || falls.length) + ' campus area' + (falls.length === 1 ? ' fell' : 's fell') + ': ' +
+        joinList(falls.slice().reverse().map(function (c) { return nm(c) + ' (' + sgn(c.pct_change) + ', ' + usd(c.median_2024) + ' to ' + usd(c.median_2025) + ')'; })) + '.'
+        : 'No campus area fell.')));
+    var ul = el('ul');
+    ul.appendChild(el('li', '', 'The other ' + (rises.length - 1) + ' campus areas rose between ' + pct(rises[rises.length - 1].pct_change) + ' (' + nm(rises[rises.length - 1]) + ') and ' + pct(rises[1].pct_change) + ' (' + nm(rises[1]) + ').'));
+    ul.appendChild(el('li', '', 'Change is (2025 median \u2212 2024 median) \u00f7 2024 median. The thinnest comparison is ' + nm(small) + ', with ' +
+      fmtInt.format(small.sales_2024) + ' sales in 2024 and ' + fmtInt.format(small.sales_2025) + ' in 2025, so its change moves more with a few sales.'));
+    ans.appendChild(ul);
+
+    var chart = document.getElementById('q4-chart');
+    var lo = -6, hi = 9;
+    var finish = frame(chart, rows.length, hi, 3, function (u) { return u === 0 ? '0%' : (u > 0 ? '+' : '\u2212') + Math.abs(u) + '%'; },
+      'Change in median sale price, 2024 to 2025', 'Campus area', null, lo);
+    var items = [];
+    rows.forEach(function (c, i) {
+      var isUp = winners.indexOf(c.campus) >= 0, isDown = c.pct_change < 0;
+      var row = el('div', 'hbar-row' + (isUp ? ' is-answer' : '') + (isDown ? ' is-down' : ''));
+      row.tabIndex = 0;
+      row.setAttribute('aria-label', c.short + ': ' + sgn(c.pct_change) + ', median ' + usd(c.median_2024) + ' in 2024 and ' + usd(c.median_2025) + ' in 2025');
+      var label = el('div', 'hbar-label', c.short);
+      var track = el('div', 'hbar-track');
+      var zero = (0 - lo) / (hi - lo) * 100, end = (c.pct_change - lo) / (hi - lo) * 100;
+      var bar = el('div', 'hbar-bar');
+      bar.style.left = Math.min(zero, end) + '%';
+      bar.style.width = Math.abs(end - zero) + '%';
+      bar.style.borderRadius = c.pct_change >= 0 ? '0 3px 3px 0' : '3px 0 0 3px';
+      var neg = c.pct_change < 0;
+      var inside = end > 80 || end < 20;
+      var val = el('span', 'hbar-value' + (inside ? ' inside' : ''), sgn(c.pct_change));
+      if (neg) {
+        val.style.left = end + '%';
+        val.style.transform = inside ? 'translateY(-50%)' : 'translate(-100%, -50%)';
+        val.style.margin = inside ? '0 0 0 0.5rem' : '0 0.375rem 0 0';
+      } else {
+        val.style.left = end + '%';
+      }
+      track.appendChild(bar);
+      track.appendChild(val);
+      row.appendChild(label);
+      row.appendChild(track);
+      chart.appendChild(row);
+      label.style.gridRow = track.style.gridRow = String(i + 2);
+      items.push({ row: row, anchor: bar, title: c.campus,
+                   lines: [['Median, 2024', usd(c.median_2024)], ['Median, 2025', usd(c.median_2025)], ['Change', sgn(c.pct_change)],
+                           ['Sales, 2024 / 2025', fmtInt.format(c.sales_2024) + ' / ' + fmtInt.format(c.sales_2025)]] });
+    });
+    finish();
+    attachTips(chart.parentNode, document.getElementById('q4-tip'), items);
+
+    document.getElementById('q4-source').textContent =
+      'Source: College-town home sales dataset, version 1.0 (2026). Sales priced $10,000 to $5,000,000 inclusive, closed in 2024 or 2025 (n = ' +
+      fmtInt.format(data.rows_used) + '). Campus area is the nearest campus. Year comes from the sale date.';
+
+    fillTable('q4-table', ['Campus area', 'Median, 2024', 'Median, 2025', 'Change', 'Sales, 2024', 'Sales, 2025'], rows.map(function (c) {
+      return [c.campus, usd(c.median_2024), usd(c.median_2025), sgn(c.pct_change), fmtInt.format(c.sales_2024), fmtInt.format(c.sales_2025)];
+    }));
+  }
+
   function load(file, draw, titleId, name) {
     fetch(file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -366,4 +444,5 @@
   load('data/derived/report_q1.json', q1, 'q1-title', 'Q1');
   load('data/derived/report_q2.json', q2, 'q2-title', 'Q2');
   load('data/derived/report_q3.json', q3, 'q3-title', 'Q3');
+  load('data/derived/report_q4.json', q4, 'q4-title', 'Q4');
 })();

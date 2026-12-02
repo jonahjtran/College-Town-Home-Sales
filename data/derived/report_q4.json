@@ -1,0 +1,115 @@
+{
+ "rule": {
+  "price_min": 10000,
+  "price_max": 5000000
+ },
+ "rows_used": 23910,
+ "largest_increase": [
+  "University of Illinois Urbana-Champaign"
+ ],
+ "decreases": [
+  "University of California, Davis",
+  "The University of North Carolina at Chapel Hill"
+ ],
+ "campuses": [
+  {
+   "campus": "University of Illinois Urbana-Champaign",
+   "short": "Illinois Urbana-Champaign",
+   "median_2024": 245000.0,
+   "median_2025": 263500.0,
+   "pct_change": 7.551020408163265,
+   "sales_2024": 1215,
+   "sales_2025": 1179
+  },
+  {
+   "campus": "University of Virginia",
+   "short": "Virginia",
+   "median_2024": 614923.0,
+   "median_2025": 650000.0,
+   "pct_change": 5.7042914316101365,
+   "sales_2024": 963,
+   "sales_2025": 951
+  },
+  {
+   "campus": "University of Wisconsin-Madison",
+   "short": "Wisconsin-Madison",
+   "median_2024": 430000.0,
+   "median_2025": 450000.0,
+   "pct_change": 4.651162790697675,
+   "sales_2024": 1893,
+   "sales_2025": 1996
+  },
+  {
+   "campus": "The Pennsylvania State University",
+   "short": "Pennsylvania State",
+   "median_2024": 425000.0,
+   "median_2025": 439000.0,
+   "pct_change": 3.294117647058824,
+   "sales_2024": 432,
+   "sales_2025": 459
+  },
+  {
+   "campus": "The University of Iowa",
+   "short": "Iowa",
+   "median_2024": 345000.0,
+   "median_2025": 355000.0,
+   "pct_change": 2.898550724637681,
+   "sales_2024": 590,
+   "sales_2025": 706
+  },
+  {
+   "campus": "University of Michigan",
+   "short": "Michigan",
+   "median_2024": 571000.0,
+   "median_2025": 585000.0,
+   "pct_change": 2.4518388791593697,
+   "sales_2024": 907,
+   "sales_2025": 1047
+  },
+  {
+   "campus": "Purdue University",
+   "short": "Purdue",
+   "median_2024": 301000.0,
+   "median_2025": 307000.0,
+   "pct_change": 1.9933554817275747,
+   "sales_2024": 1520,
+   "sales_2025": 1635
+  },
+  {
+   "campus": "University of Florida",
+   "short": "Florida",
+   "median_2024": 355000.0,
+   "median_2025": 360000.0,
+   "pct_change": 1.4084507042253522,
+   "sales_2024": 1862,
+   "sales_2025": 1950
+  },
+  {
+   "campus": "University of Georgia",
+   "short": "Georgia",
+   "median_2024": 370950.0,
+   "median_2025": 374950.0,
+   "pct_change": 1.0783124410297884,
+   "sales_2024": 990,
+   "sales_2025": 948
+  },
+  {
+   "campus": "University of California, Davis",
+   "short": "California, Davis",
+   "median_2024": 900000.0,
+   "median_2025": 885000.0,
+   "pct_change": -1.6666666666666667,
+   "sales_2024": 295,
+   "sales_2025": 347
+  },
+  {
+   "campus": "The University of North Carolina at Chapel Hill",
+   "short": "North Carolina at Chapel Hill",
+   "median_2024": 745000.0,
+   "median_2025": 710500.0,
+   "pct_change": -4.630872483221476,
+   "sales_2024": 965,
+   "sales_2025": 1060
+  }
+ ]
+}

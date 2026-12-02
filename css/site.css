@@ -805,6 +805,19 @@ td.muted { color: var(--ink-3); text-align: center; }
   .slope-head span { display: none; }
 }
 
+/* Diverging bars (Q4): bars grow from a zero line, up in orange, decreases in blue */
+.diverging { grid-template-columns: minmax(7rem, 13rem) minmax(0, 1fr); }
+.diverging .hbar-bar { position: absolute; top: 0; }
+.diverging .hbar-row.is-down .hbar-bar { background: var(--accent); }
+.diverging .hbar-row.is-down .hbar-label { color: var(--ink); font-weight: 700; }
+.diverging .hbar-row.is-down .hbar-value { color: var(--accent); }
+:root[data-theme="dark"] .diverging .hbar-row.is-down .hbar-value { color: #86b6ef; }
+.diverging .hbar-row.is-down .hbar-value.inside,
+:root[data-theme="dark"] .diverging .hbar-row.is-down .hbar-value.inside { color: var(--accent-ink); }
+@media (max-width: 30rem) {
+  .diverging { grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr); }
+}
+
 /* Notes and footer */
 .notes { margin: 1.5rem 0 0; }
 .notes ul {

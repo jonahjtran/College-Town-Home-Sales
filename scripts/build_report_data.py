@@ -13,11 +13,13 @@ Writes to data/derived/:
     report_q1.json   median sale price of every city, with the number of sales
     report_q2.json   mean and median of every city using ALL rows, and the gap between them
     report_q3.json   rank of every city by mean sale price, with all rows and with the price rule
+    report_q4.json   median sale price of every campus area in 2024 and 2025, and the percent change
 
 Rules (the assignment's analysis rules, following docs/data_description_sheet.md):
 
   * Price scope: sale_price from $10,000 to $5,000,000, inclusive.
   * City means "city, state" together (18 values), for example "Champaign, IL".
+  * Year comes from sale_date. Q4 compares 2024 with 2025.
   * The median is used unless a question asks for the mean.
   * Q2 uses all rows, with no price rule. Q3 ranks with all rows and again with the rule.
   * Rows are never removed for sharing a street address; listing_id is the key.
@@ -129,11 +131,47 @@ def q3(df):
     }
 
 
+def short_campus(name):
+    """A label that fits a chart: 'The University of Iowa' becomes 'Iowa'."""
+    n = name.removeprefix("The ").removeprefix("University of ").removesuffix(" University")
+    return n
+
+
+def q4(df):
+    """Percent change in median sale price from 2024 to 2025, per campus area (valid prices)."""
+    v = valid_price(df).copy()
+    v["year"] = pd.to_datetime(v["sale_date"]).dt.year
+    rows = []
+    for campus, d in v.groupby("university"):
+        a = d[d["year"] == 2024]["sale_price"]
+        b = d[d["year"] == 2025]["sale_price"]
+        m24, m25 = float(a.median()), float(b.median())
+        rows.append({
+            "campus": campus,
+            "short": short_campus(campus),
+            "median_2024": m24,
+            "median_2025": m25,
+            "pct_change": (m25 - m24) / m24 * 100,
+            "sales_2024": int(len(a)),
+            "sales_2025": int(len(b)),
+        })
+    rows.sort(key=lambda r: (-r["pct_change"], r["campus"]))
+    top = rows[0]["pct_change"]
+    return {
+        "rule": {"price_min": PRICE_MIN, "price_max": PRICE_MAX},
+        "rows_used": int(len(v[v["year"].isin([2024, 2025])])),
+        "largest_increase": [r["campus"] for r in rows if r["pct_change"] == top],
+        "decreases": [r["campus"] for r in rows if r["pct_change"] < 0],
+        "campuses": rows,
+    }
+
+
 def main():
     df = load()
     write("report_q1.json", q1(df))
     write("report_q2.json", q2(df))
     write("report_q3.json", q3(df))
+    write("report_q4.json", q4(df))
 
 
 if __name__ == "__main__":
