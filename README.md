@@ -60,6 +60,18 @@ python3 scripts/build_map_data.py
 
 The script keeps sales priced from $1,000 to $5,000,000, which leaves out 35 of the 35,442 rows (4 under $1,000 and 31 over $5,000,000). Price per square foot is computed only where the living area is above 0. The dataset doesn't give campus coordinates, so the script works out each campus landmark's position from the homes' coordinates and their `miles_to_campus` values.
 
+### Case study files (Q1 to Q10)
+
+Two more scripts write the files behind the case study questions. Run them from the repository root; each only reads the CSV and writes the same bytes every time.
+
+```
+python3 scripts/build_report_data.py   # report_q1.json to report_q6.json: the fixed answers for Q1 to Q6
+python3 scripts/build_sales_all.py     # sales_all.json: every sale (35,442 rows, blanks kept as null), used by Q7 to Q10
+python3 scripts/check_interactive.py   # checks the browser's Q7 to Q10 calculations against pandas (needs Node)
+```
+
+Q7 to Q10 recompute in the browser from `sales_all.json` with `js/compute.js`, so any setting a visitor types gives an answer from the data. Their settings are kept in the page address.
+
 ## Tools we used
 
 - **Claude Code** (Anthropic), the AI coding agent that wrote the script and the site, using the Claude Sonnet 5.5 and Claude Fable 5.2 models

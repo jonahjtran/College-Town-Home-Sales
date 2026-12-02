@@ -909,6 +909,110 @@ td.muted { color: var(--ink-3); text-align: center; }
   .lollipop { grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr); }
 }
 
+/* Question controls (Q7 to Q10) */
+.q-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: flex-end;
+  margin: 1rem 0 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.num {
+  width: 9.5rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.num:hover, select:hover { border-color: var(--ink-3); }
+.num:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.num:disabled, select:disabled { opacity: 0.55; cursor: wait; }
+.q-note { margin: 0.5rem 0 0; color: var(--orange-ink); font-size: 0.8125rem; font-weight: 600; max-width: 48rem; }
+.q-empty {
+  padding: 1rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--ink-2);
+}
+.hbar-n {
+  grid-column: 3;
+  text-align: right;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.hbar-none { position: absolute; top: 50%; left: 0.5rem; transform: translateY(-50%); color: var(--ink-3); font-size: 0.75rem; font-style: italic; }
+.hbar-row.is-empty .hbar-label { color: var(--ink-3); }
+
+/* Column chart and histogram (Q9, Q10) */
+.cols {
+  --plot-h: 15rem;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-rows: auto var(--plot-h) 1.5rem auto;
+}
+.cols-ytitle { grid-column: 1 / -1; padding-bottom: 0.5rem; color: var(--ink-3); font-size: 0.75rem; font-weight: 600; }
+.cols-y { grid-column: 1; grid-row: 2; position: relative; }
+.cols-tick { position: absolute; right: 0.5rem; transform: translateY(50%); color: var(--ink-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.cols-plot { grid-column: 2; grid-row: 2; position: relative; border-bottom: 1px solid var(--line-strong); }
+.cols-grid { position: absolute; left: 0; right: 0; border-top: 1px solid var(--line); }
+.cols-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 4px; padding: 0 2px; }
+.is-hist .cols-bars { gap: 1px; padding: 0; }
+.col { flex: 1; height: 100%; min-width: 0; display: flex; align-items: flex-end; border-radius: 3px 3px 0 0; position: relative; z-index: 1; }
+.col-bar { position: relative; width: 100%; background: var(--pastel); border-radius: 3px 3px 0 0; min-height: 0; }
+.col.is-answer .col-bar { background: var(--orange); }
+.col:hover .col-bar, .col:focus-visible .col-bar { filter: brightness(0.92); }
+.col:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.col-val {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-bottom: 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.col.is-answer .col-val { color: var(--orange-ink); font-weight: 700; }
+.cols-x { grid-column: 2; grid-row: 3; position: relative; padding-top: 0.25rem; }
+.cols-x.is-even { display: flex; gap: 4px; padding: 0.25rem 2px 0; }
+.cols-xlabel { color: var(--ink-3); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.cols-x.is-even .cols-xlabel { flex: 1; text-align: center; min-width: 0; }
+.cols-x:not(.is-even) .cols-xlabel { position: absolute; transform: translateX(-50%); }
+.cols-xtitle { grid-column: 2; grid-row: 4; padding-top: 0.25rem; text-align: center; color: var(--ink-3); font-size: 0.75rem; font-weight: 600; }
+.cols-marker { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--orange); z-index: 2; pointer-events: none; }
+.cols-marker-label {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--orange-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cols-marker-label.is-left { left: auto; right: 0.375rem; }
+@media (max-width: 30rem) {
+  .cols { --plot-h: 12rem; grid-template-columns: 2.25rem minmax(0, 1fr); }
+  .cols-x.is-even { gap: 2px; }
+  .cols-bars { gap: 2px; }
+  .cols-xlabel { font-size: 0.625rem; }
+  .col-val { font-size: 0.625rem; }
+  .q-controls .field, .num { width: 100%; }
+  .q-controls { flex-direction: column; align-items: stretch; }
+}
+
 /* Notes and footer */
 .notes { margin: 1.5rem 0 0; }
 .notes ul {

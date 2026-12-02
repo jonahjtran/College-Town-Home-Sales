@@ -598,6 +598,10 @@
   document.getElementById('expand-all').addEventListener('click', function () { setAll(true); });
   document.getElementById('collapse-all').addEventListener('click', function () { setAll(false); });
 
+  // Shared with js/interactive.js (Q7 to Q10)
+  window.ReportKit = { el: el, usd: usd, fmtInt: fmtInt, joinList: joinList, pct: pct, frame: frame,
+                       attachTips: attachTips, fillTable: fillTable, tickUsd: tickUsd };
+
   load('data/derived/report_q1.json', q1, 'q1-title', 'Q1');
   load('data/derived/report_q2.json', q2, 'q2-title', 'Q2');
   load('data/derived/report_q3.json', q3, 'q3-title', 'Q3');

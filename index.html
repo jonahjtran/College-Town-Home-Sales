@@ -29,7 +29,9 @@
   <script defer src="js/theme.js"></script>
   <script defer src="js/chart.js"></script>
   <script defer src="js/map.js"></script>
+  <script defer src="js/compute.js"></script>
   <script defer src="js/report.js"></script>
+  <script defer src="js/interactive.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -294,6 +296,143 @@
         <details class="chart-table">
           <summary>Show these numbers as a table</summary>
           <div class="table-scroll" id="q6-table"></div>
+        </details>
+      </details>
+
+      <details class="question" id="q7" open>
+        <summary class="q-head">
+          <span class="q-label">Q7</span>
+          <h2 id="q7-title" class="q-title">Loading the answer…</h2>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
+        <p class="q-question">For a selected number of bedrooms (exactly that number), which city has the lowest median sale price? Show every city's median sale price and number of sales for that bedroom count.</p>
+        <form class="q-controls" id="q7-controls" novalidate onsubmit="return false" aria-label="Q7 settings">
+          <div class="field">
+            <label for="q7-beds">Bedrooms (exactly)</label>
+            <input class="num" type="number" id="q7-beds" value="3" inputmode="numeric" disabled min="0" step="1">
+          </div>
+        </form>
+        <p class="q-note" id="q7-note" role="status" hidden></p>
+        <div class="q-answer" id="q7-answer" aria-live="polite"></div>
+        <figure class="exhibit" id="q7-figure">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 7</span>
+            <strong class="exhibit-title">Median sale price by city for the selected bedroom count</strong>
+            <span class="exhibit-sub">US dollars, sales priced $10,000 to $5,000,000. The lowest median is in orange</span>
+          </figcaption>
+          <div class="hbar dumbbell" id="q7-chart" role="img" aria-label="Bar chart of median sale price for each city at the selected number of bedrooms"></div>
+          <div class="chart-tip" id="q7-tip" hidden></div>
+          <p class="exhibit-source" id="q7-source"></p>
+        </figure>
+        <details class="chart-table" id="q7-details">
+          <summary>Show these numbers as a table</summary>
+          <div class="table-scroll" id="q7-table"></div>
+        </details>
+      </details>
+      <details class="question" id="q8" open>
+        <summary class="q-head">
+          <span class="q-label">Q8</span>
+          <h2 id="q8-title" class="q-title">Loading the answer…</h2>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
+        <p class="q-question">For a selected price range, which city has the shortest median days on market? Show every city's median days on market and the number of sales used.</p>
+        <form class="q-controls" id="q8-controls" novalidate onsubmit="return false" aria-label="Q8 settings">
+          <div class="field">
+            <label for="q8-min">Minimum price (USD)</label>
+            <input class="num" type="number" id="q8-min" value="300000" inputmode="numeric" disabled min="0" step="1000">
+          </div>
+          <div class="field">
+            <label for="q8-max">Maximum price (USD)</label>
+            <input class="num" type="number" id="q8-max" value="500000" inputmode="numeric" disabled min="0" step="1000">
+          </div>
+        </form>
+        <p class="q-note" id="q8-note" role="status" hidden></p>
+        <div class="q-answer" id="q8-answer" aria-live="polite"></div>
+        <figure class="exhibit" id="q8-figure">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 8</span>
+            <strong class="exhibit-title">Median days on market by city for the selected price range</strong>
+            <span class="exhibit-sub">Days from listing to contract. The shortest median is in orange</span>
+          </figcaption>
+          <div class="hbar dumbbell" id="q8-chart" role="img" aria-label="Bar chart of median days on market for each city in the selected price range"></div>
+          <div class="chart-tip" id="q8-tip" hidden></div>
+          <p class="exhibit-source" id="q8-source"></p>
+        </figure>
+        <details class="chart-table" id="q8-details">
+          <summary>Show these numbers as a table</summary>
+          <div class="table-scroll" id="q8-table"></div>
+        </details>
+      </details>
+      <details class="question" id="q9" open>
+        <summary class="q-head">
+          <span class="q-label">Q9</span>
+          <h2 id="q9-title" class="q-title">Loading the answer…</h2>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
+        <p class="q-question">For a selected city and year, how many sales were recorded in each month, January to December? Use all rows with a sale date. Identify the month with the most sales.</p>
+        <form class="q-controls" id="q9-controls" novalidate onsubmit="return false" aria-label="Q9 settings">
+          <div class="field">
+            <label for="q9-city">City</label>
+            <select id="q9-city" disabled><option>Loading…</option></select>
+          </div>
+          <div class="field">
+            <label for="q9-year">Year</label>
+            <select id="q9-year" disabled><option>Loading…</option></select>
+          </div>
+        </form>
+        <p class="q-note" id="q9-note" role="status" hidden></p>
+        <div class="q-answer" id="q9-answer" aria-live="polite"></div>
+        <figure class="exhibit" id="q9-figure">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 9</span>
+            <strong class="exhibit-title">Sales per month for the selected city and year</strong>
+            <span class="exhibit-sub">Number of sales by month of sale, all rows with a sale date. The busiest month is in orange</span>
+          </figcaption>
+          <div class="cols" id="q9-chart" role="img" aria-label="Column chart of the number of sales in each month"></div>
+          <div class="chart-tip" id="q9-tip" hidden></div>
+          <p class="exhibit-source" id="q9-source"></p>
+        </figure>
+        <details class="chart-table" id="q9-details">
+          <summary>Show these numbers as a table</summary>
+          <div class="table-scroll" id="q9-table"></div>
+        </details>
+      </details>
+      <details class="question" id="q10" open>
+        <summary class="q-head">
+          <span class="q-label">Q10</span>
+          <h2 id="q10-title" class="q-title">Loading the answer…</h2>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
+        <p class="q-question">For a selected campus area, maximum budget, and minimum number of bedrooms, what is the median distance to campus (miles_to_campus), and how many sales meet the conditions?</p>
+        <form class="q-controls" id="q10-controls" novalidate onsubmit="return false" aria-label="Q10 settings">
+          <div class="field">
+            <label for="q10-campus">Campus area</label>
+            <select id="q10-campus" disabled><option>Loading…</option></select>
+          </div>
+          <div class="field">
+            <label for="q10-budget">Maximum budget (USD)</label>
+            <input class="num" type="number" id="q10-budget" value="400000" inputmode="numeric" disabled min="0" step="1000">
+          </div>
+          <div class="field">
+            <label for="q10-beds">Minimum bedrooms</label>
+            <input class="num" type="number" id="q10-beds" value="3" inputmode="numeric" disabled min="0" step="1">
+          </div>
+        </form>
+        <p class="q-note" id="q10-note" role="status" hidden></p>
+        <div class="q-answer" id="q10-answer" aria-live="polite"></div>
+        <figure class="exhibit" id="q10-figure">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 10</span>
+            <strong class="exhibit-title">Distance to campus for the sales that meet the conditions</strong>
+            <span class="exhibit-sub">Number of sales by miles to campus, in 1-mile groups. The line marks the median</span>
+          </figcaption>
+          <div class="cols" id="q10-chart" role="img" aria-label="Histogram of miles to campus for the matching sales"></div>
+          <div class="chart-tip" id="q10-tip" hidden></div>
+          <p class="exhibit-source" id="q10-source"></p>
+        </figure>
+        <details class="chart-table" id="q10-details">
+          <summary>Show these numbers as a table</summary>
+          <div class="table-scroll" id="q10-table"></div>
         </details>
       </details>
     </section>
