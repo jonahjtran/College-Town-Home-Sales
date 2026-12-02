@@ -818,6 +818,64 @@ td.muted { color: var(--ink-3); text-align: center; }
   .diverging { grid-template-columns: minmax(5.5rem, 7rem) minmax(0, 1fr); }
 }
 
+/* Box plot (Q5): box = middle half, line = median, whiskers = typical range, dots = long waits */
+.boxplot .hbar-track { height: 1.75rem; }
+.bp-whisker {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--line-strong);
+}
+.bp-cap {
+  position: absolute;
+  top: 25%;
+  height: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--line-strong);
+}
+.bp-box {
+  position: absolute;
+  top: 12%;
+  height: 76%;
+  background: var(--pastel);
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+}
+.bp-median {
+  position: absolute;
+  top: 12%;
+  height: 76%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+.bp-dot {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  opacity: 0.35;
+}
+.boxplot .hbar-row.is-answer .bp-box { background: color-mix(in srgb, var(--orange) 45%, transparent); border-color: var(--orange); }
+.boxplot .hbar-row.is-fast .bp-box { background: color-mix(in srgb, var(--accent) 40%, transparent); border-color: var(--accent); }
+.boxplot .hbar-row.is-fast .db-gap { color: var(--accent); font-weight: 700; }
+:root[data-theme="dark"] .boxplot .hbar-row.is-fast .db-gap { color: #86b6ef; }
+.boxplot .hbar-row.is-fast .hbar-label { color: var(--ink); font-weight: 700; }
+.boxplot .hbar-row:hover .bp-box,
+.boxplot .hbar-row:focus-visible .bp-box { filter: brightness(0.93); }
+.key-box, .key-line, .key-whisker, .key-outlier { display: inline-block; margin-right: 0.375rem; vertical-align: middle; }
+.key-box { width: 1.125rem; height: 0.625rem; background: var(--pastel); border: 1px solid var(--line-strong); border-radius: 2px; }
+.key-line { width: 3px; height: 0.75rem; background: var(--ink); }
+.key-whisker { width: 1.125rem; height: 2px; background: var(--line-strong); }
+.key-outlier { width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); opacity: 0.6; }
+.dumbbell-key { flex-wrap: wrap; gap: 0.25rem 1rem; }
+
 /* Notes and footer */
 .notes { margin: 1.5rem 0 0; }
 .notes ul {

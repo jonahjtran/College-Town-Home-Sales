@@ -427,6 +427,100 @@
     }));
   }
 
+  function q5(data) {
+    var rows = data.campuses.slice().reverse();     // slowest first; ties keep a fixed order
+    var byName = {};
+    rows.forEach(function (c) { byName[c.campus] = c; });
+    var slow = data.slowest.map(function (n) { return byName[n]; });
+    var fast = data.fastest.map(function (n) { return byName[n]; });
+    function days(v) { return v.toFixed(1) + ' days'; }
+    function nm(c) { return c.short; }
+    var many = fast.length > 1;
+
+    document.getElementById('q5-title').textContent = joinList(slow.map(nm)) + ' is the slowest campus area at ' + days(slow[0].median) +
+      ' median days on market; ' + (many ? joinList(fast.map(nm)) + ' tie for the fastest' : nm(fast[0]) + ' is the fastest') + ' at ' + days(fast[0].median);
+
+    var ans = document.getElementById('q5-answer');
+    ans.textContent = '';
+    ans.appendChild(el('p', '', joinList(slow.map(nm)) + ' is the slowest campus area, with a median of ' + days(slow[0].median) + ' from listing to contract (' +
+      fmtInt.format(slow[0].sales) + ' sales). ' + (many ? (['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][fast.length] || fast.length) + ' campus areas tie for the fastest at ' + days(fast[0].median) + ': ' + joinList(fast.map(nm)) + '.'
+        : nm(fast[0]) + ' is the fastest at ' + days(fast[0].median) + ' (' + fmtInt.format(fast[0].sales) + ' sales).')));
+    var ul = el('ul');
+    // split the campus areas at the biggest jump between neighbouring medians
+    var asc = data.campuses;
+    var cut = 1, jump = 0;
+    for (var k = 1; k < asc.length; k++) {
+      if (asc[k].median - asc[k - 1].median > jump) { jump = asc[k].median - asc[k - 1].median; cut = k; }
+    }
+    var slowGroup = asc.slice(cut).reverse();
+    ul.appendChild(el('li', '', 'The campus areas split into two groups. ' + (['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][slowGroup.length] || slowGroup.length) +
+      ' sit well above the rest: ' + joinList(slowGroup.map(function (c) { return nm(c) + ' (' + days(c.median) + ')'; })) + '. The other ' + cut + ' range from ' +
+      days(asc[0].median) + ' to ' + days(asc[cut - 1].median) + '.'));
+    var longest = asc.slice().sort(function (a, b) { return b.max - a.max; })[0];
+    var sameDay = asc.reduce(function (t, c) { return t + c.same_day; }, 0);
+    ul.appendChild(el('li', '', 'Every campus area has a long tail: the longest wait was ' + fmtInt.format(longest.max) + ' days (' + nm(longest) + '), and ' +
+      fmtInt.format(sameDay) + ' sales went under contract the day they were listed. That is why the median, not the mean, is used.'));
+    ul.appendChild(el('li', '', 'Only sales with both a list date and a contract date count: ' + fmtInt.format(data.rows_used) + ' of ' + fmtInt.format(data.rows_valid_price) +
+      ' sales in the price scope. A blank date is left out, not treated as zero days.'));
+    ans.appendChild(ul);
+
+    var AX = 200;
+    var chart = document.getElementById('q5-chart');
+    var finish = frame(chart, rows.length, AX, 50, function (u) { return String(u); }, 'Days from listing to contract (axis cut at ' + AX + ' days)', 'Campus area', 'Median');
+    var items = [];
+    rows.forEach(function (c, i) {
+      var isSlow = data.slowest.indexOf(c.campus) >= 0, isFast = data.fastest.indexOf(c.campus) >= 0;
+      var row = el('div', 'hbar-row' + (isSlow ? ' is-answer' : '') + (isFast ? ' is-fast' : ''));
+      row.tabIndex = 0;
+      row.setAttribute('aria-label', c.short + ': median ' + days(c.median) + ', middle half ' + c.q1.toFixed(1) + ' to ' + c.q3.toFixed(1) + ' days, ' + fmtInt.format(c.sales) + ' sales');
+      var label = el('div', 'hbar-label', c.short);
+      var track = el('div', 'hbar-track');
+      function pos(v) { return Math.min(v, AX) / AX * 100; }
+      var wh = el('div', 'bp-whisker');
+      wh.style.left = pos(c.whisker_lo) + '%';
+      wh.style.width = (pos(c.whisker_hi) - pos(c.whisker_lo)) + '%';
+      track.appendChild(wh);
+      var cap = el('div', 'bp-cap');
+      cap.style.left = pos(c.whisker_hi) + '%';
+      track.appendChild(cap);
+      var beyond = 0;
+      c.outliers.forEach(function (o) {
+        if (o > AX) { beyond++; return; }
+        var dot = el('div', 'bp-dot');
+        dot.style.left = pos(o) + '%';
+        track.appendChild(dot);
+      });
+      var box = el('div', 'bp-box');
+      box.style.left = pos(c.q1) + '%';
+      box.style.width = Math.max(pos(c.q3) - pos(c.q1), 0.4) + '%';
+      var med = el('div', 'bp-median');
+      med.style.left = pos(c.median) + '%';
+      track.appendChild(box);
+      track.appendChild(med);
+      var val = el('div', 'db-gap', c.median.toFixed(1));
+      row.appendChild(label);
+      row.appendChild(track);
+      row.appendChild(val);
+      chart.appendChild(row);
+      label.style.gridRow = track.style.gridRow = val.style.gridRow = String(i + 2);
+      items.push({ row: row, anchor: box, title: c.campus,
+                   lines: [['Median', days(c.median)], ['Middle half', c.q1.toFixed(1) + ' to ' + c.q3.toFixed(1) + ' days'],
+                           ['Whiskers', c.whisker_lo.toFixed(1) + ' to ' + c.whisker_hi.toFixed(1) + ' days'],
+                           ['Longest', fmtInt.format(c.max) + ' days'], ['Beyond the axis', fmtInt.format(beyond) + ' sales'],
+                           ['Sales used', fmtInt.format(c.sales)]] });
+    });
+    finish();
+    attachTips(chart.parentNode, document.getElementById('q5-tip'), items);
+
+    document.getElementById('q5-source').textContent =
+      'Source: College-town home sales dataset, version 1.0 (2026). Sales priced $10,000 to $5,000,000 inclusive with both a list date and a contract date (n = ' +
+      fmtInt.format(data.rows_used) + '). Days on market = contract date minus list date. Campus area is the nearest campus.';
+
+    fillTable('q5-table', ['Campus area', 'Median days', '25th pct', '75th pct', 'Longest', 'Sales used'], rows.map(function (c) {
+      return [c.campus, c.median.toFixed(1), c.q1.toFixed(1), c.q3.toFixed(1), fmtInt.format(c.max), fmtInt.format(c.sales)];
+    }));
+  }
+
   function load(file, draw, titleId, name) {
     fetch(file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -445,4 +539,5 @@
   load('data/derived/report_q2.json', q2, 'q2-title', 'Q2');
   load('data/derived/report_q3.json', q3, 'q3-title', 'Q3');
   load('data/derived/report_q4.json', q4, 'q4-title', 'Q4');
+  load('data/derived/report_q5.json', q5, 'q5-title', 'Q5');
 })();

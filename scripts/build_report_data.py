@@ -14,11 +14,13 @@ Writes to data/derived/:
     report_q2.json   mean and median of every city using ALL rows, and the gap between them
     report_q3.json   rank of every city by mean sale price, with all rows and with the price rule
     report_q4.json   median sale price of every campus area in 2024 and 2025, and the percent change
+    report_q5.json   days on market of every campus area: median, quartiles, whiskers and outliers
 
 Rules (the assignment's analysis rules, following docs/data_description_sheet.md):
 
   * Price scope: sale_price from $10,000 to $5,000,000, inclusive.
   * City means "city, state" together (18 values), for example "Champaign, IL".
+  * Days on market = contract_date - list_date in days, only on rows with both dates (blank is not zero).
   * Year comes from sale_date. Q4 compares 2024 with 2025.
   * The median is used unless a question asks for the mean.
   * Q2 uses all rows, with no price rule. Q3 ranks with all rows and again with the rule.
@@ -166,12 +168,49 @@ def q4(df):
     }
 
 
+def q5(df):
+    """Days on market per campus area: median, quartiles, Tukey whiskers (1.5 x IQR) and outliers."""
+    v = valid_price(df).copy()
+    v["dom"] = (pd.to_datetime(v["contract_date"]) - pd.to_datetime(v["list_date"])).dt.days
+    d = v.dropna(subset=["dom"])
+    rows = []
+    for campus, g in d.groupby("university"):
+        x = g["dom"]
+        q1, med, q3 = float(x.quantile(0.25)), float(x.median()), float(x.quantile(0.75))
+        fence = q3 + 1.5 * (q3 - q1)
+        whisker_hi = float(x[x <= fence].max())
+        outliers = sorted(int(o) for o in x[x > fence])
+        rows.append({
+            "campus": campus,
+            "short": short_campus(campus),
+            "median": med,
+            "q1": q1,
+            "q3": q3,
+            "whisker_lo": float(x.min()),
+            "whisker_hi": whisker_hi,
+            "max": int(x.max()),
+            "sales": int(len(x)),
+            "same_day": int((x == 0).sum()),
+            "outliers": outliers,
+        })
+    rows.sort(key=lambda r: (r["median"], r["campus"]))
+    return {
+        "rule": {"price_min": PRICE_MIN, "price_max": PRICE_MAX},
+        "rows_valid_price": int(len(v)),
+        "rows_used": int(len(d)),
+        "slowest": [r["campus"] for r in rows if r["median"] == max(x["median"] for x in rows)],
+        "fastest": [r["campus"] for r in rows if r["median"] == rows[0]["median"]],
+        "campuses": rows,
+    }
+
+
 def main():
     df = load()
     write("report_q1.json", q1(df))
     write("report_q2.json", q2(df))
     write("report_q3.json", q3(df))
     write("report_q4.json", q4(df))
+    write("report_q5.json", q5(df))
 
 
 if __name__ == "__main__":
