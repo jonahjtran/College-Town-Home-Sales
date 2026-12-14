@@ -14,8 +14,7 @@
   </script>
   <title>College-Town Home Sales: Map, Explorer and Case Study</title>
   <meta name="description" content="Explore 35,442 home sales around 11 university campuses with filters, a map, a comparison tool and a case study of ten questions.">
-  <!-- An empty icon, so the browser doesn't log an error looking for favicon.ico -->
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
@@ -318,6 +317,7 @@
             <h3 id="ex-table-title">Matching sales</h3>
             <p class="ex-count" id="ex-count" aria-live="polite"></p>
           </div>
+          <p class="ex-scroll-hint">Swipe the table sideways to see every column. The city stays in place.</p>
           <div class="table-scroll ex-table-wrap" id="ex-table"></div>
           <div class="ex-more"><button type="button" class="text-button" id="ex-more">Show 25 more</button></div>
         </section>
@@ -671,7 +671,8 @@
           <p>I prefer the coding agent. It was faster, and it let me push the analysis further than I would have on my own.</p>
           <ul>
             <li>The agent was faster, and I felt I could drive better insights in parts of the analysis and the data that I did not know well. I spent my time on what each result meant, not on building each step.</li>
-            <li>The agent helped most with the graphs. For Q3 it suggested a slope chart, a visualization I was not familiar with. It fit the question because it shows how each city&rsquo;s rank moves between the two rankings. I asked for alternatives, compared them, and kept the slope chart. For Q6 I asked what a lollipop chart was before choosing it.</li>
+            <li>The agent helped most with the graphs. For Q3 it suggested a slope chart, a visualization I was not familiar with. It fit the question because it shows how each city&rsquo;s rank moves between the two rankings.</li>
+            <li>The agent also made a mistake. One version of the page looked wrong: raw links and images showed on the page and overlaid each other. I saw it in my browser. I switched to a different model and described what I wanted and what was wrong in more detail, and that fixed it. The lesson is that vague feedback gets vague fixes.</li>
             <li>A notebook has one advantage. When I do the analysis myself, I understand the nuances of the data faster, because I build every analysis tool and see each intermediate result as I go.</li>
             <li>I still prefer the agent because I already knew most of the tools it used. That let me judge its work and direct it whenever it needed adjusting.</li>
           </ul>
