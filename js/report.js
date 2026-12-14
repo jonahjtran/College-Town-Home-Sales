@@ -103,6 +103,11 @@
       var ax = el('div', 'hbar-axis-x', axisTitle);
       ax.style.gridRow = String(nRows + 3);
       chart.appendChild(ax);
+      // On a narrow screen a value label past the end of a long bar can run into the next column; move it inside.
+      chart.querySelectorAll('.hbar-value:not(.inside)').forEach(function (v) {
+        var track = v.parentNode.getBoundingClientRect();
+        if (track.width > 0 && v.getBoundingClientRect().right > track.right - 6) v.classList.add('inside');
+      });
     };
   }
   function tickUsd(u) {

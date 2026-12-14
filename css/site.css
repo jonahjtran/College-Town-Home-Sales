@@ -305,7 +305,8 @@ select:focus-visible,
 }
 
 /* Leaflet pieces, restyled to match the page */
-.leaflet-container { font: inherit; }
+/* Keep Leaflet's internal layers (z-index 400 to 1000) inside the map, below the sticky tab bar */
+.leaflet-container { font: inherit; z-index: 0; isolation: isolate; }
 .leaflet-tooltip.sale-tip,
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
@@ -797,6 +798,7 @@ td.muted { color: var(--ink-3); text-align: center; }
 .slope-line.is-hot { stroke: var(--accent); stroke-width: 3; }
 .slope-line.is-answer.is-hot { stroke: var(--orange-ink); }
 @media (max-width: 40rem) {
+  .slope { grid-template-columns: minmax(0, 1fr) minmax(1.5rem, 4rem) minmax(0, 1fr); }
   .slope-mean { display: none; }
 }
 @media (max-width: 30rem) {
@@ -1047,7 +1049,7 @@ td.muted { color: var(--ink-3); text-align: center; }
 .site-nav {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 1100;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
