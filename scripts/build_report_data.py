@@ -16,6 +16,7 @@ Writes to data/derived/:
     report_q4.json   median sale price of every campus area in 2024 and 2025, and the percent change
     report_q5.json   days on market of every campus area: median, quartiles, whiskers and outliers
     report_q6.json   annual property tax as a percent of total sale price, per campus area
+    report_p1.json   Insights P1: days on market with the correct rule versus blank-as-zero, per campus area
 
 Rules (the assignment's analysis rules, following docs/data_description_sheet.md):
 
@@ -240,6 +241,81 @@ def q6(df):
     }
 
 
+def p1(df):
+    """Insights P1 (data quality): days on market needs both dates, and a blank is not zero.
+
+    Compares the correct rule (only rows with both dates) with the wrong one (a blank date
+    counts as zero days), by campus area, and shows that the missing dates are not random.
+    New construction = built in the sale year or the year before.
+    """
+    v = valid_price(df).copy()
+    lst, con = pd.to_datetime(v["list_date"]), pd.to_datetime(v["contract_date"])
+    v["dom"] = (con - lst).dt.days
+    v["dom_zero"] = v["dom"].fillna(0)
+    v["has_both"] = v["dom"].notna()
+    v["new"] = v["year_built"] >= pd.to_datetime(v["sale_date"]).dt.year - 1
+    ok = v[v["has_both"]]
+    no_list = v[v["list_date"].isna()]
+    listed = v[v["list_date"].notna()]
+    missing = v[~v["has_both"]]
+
+    def share_new(d):
+        d = d[d["year_built"].notna()]
+        return float(d["new"].mean() * 100), int(d["new"].sum()), int(len(d))
+
+    rows = []
+    for campus, g in v.groupby("university"):
+        used = g[g["has_both"]]
+        rows.append({
+            "campus": campus,
+            "short": short_campus(campus),
+            "sales": int(len(g)),
+            "used": int(len(used)),
+            "excluded": int(len(g) - len(used)),
+            "pct_excluded": float((len(g) - len(used)) / len(g) * 100),
+            "median": float(used["dom"].median()),
+            "median_zero": float(g["dom_zero"].median()),
+        })
+    rows.sort(key=lambda r: (r["median"], r["campus"]))
+
+    def extremes(key):
+        hi, lo = max(r[key] for r in rows), min(r[key] for r in rows)
+        return ([r["campus"] for r in rows if r[key] == hi], [r["campus"] for r in rows if r[key] == lo])
+
+    cities = []
+    for city, g in v.groupby("city_state"):
+        cities.append({"city": city, "sales": int(len(g)),
+                       "pct_excluded": float((~g["has_both"]).mean() * 100)})
+    cities.sort(key=lambda r: (r["pct_excluded"], r["city"]))
+    slowest, fastest = extremes("median")[0], extremes("median")[1]
+    slowest_z, fastest_z = extremes("median_zero")[0], extremes("median_zero")[1]
+    new_nolist = share_new(no_list)
+    new_listed = share_new(listed)
+    return {
+        "rule": {"price_min": PRICE_MIN, "price_max": PRICE_MAX},
+        "rows_valid_price": int(len(v)),
+        "rows_used": int(len(ok)),
+        "rows_excluded": int(len(missing)),
+        "no_list": int(v["list_date"].isna().sum()),
+        "no_contract": int(v["contract_date"].isna().sum()),
+        "neither": int((v["list_date"].isna() & v["contract_date"].isna()).sum()),
+        "overall": {
+            "median": float(ok["dom"].median()), "median_zero": float(v["dom_zero"].median()),
+            "mean": float(ok["dom"].mean()), "mean_zero": float(v["dom_zero"].mean()),
+        },
+        "price_median_missing": float(missing["sale_price"].median()),
+        "price_median_both": float(ok["sale_price"].median()),
+        "new_construction": {
+            "no_list_pct": new_nolist[0], "no_list_n": new_nolist[1], "no_list_of": new_nolist[2],
+            "listed_pct": new_listed[0], "listed_n": new_listed[1], "listed_of": new_listed[2],
+        },
+        "slowest": slowest, "fastest": fastest,
+        "slowest_zero": slowest_z, "fastest_zero": fastest_z,
+        "cities": cities,
+        "campuses": rows,
+    }
+
+
 def main():
     df = load()
     write("report_q1.json", q1(df))
@@ -248,6 +324,7 @@ def main():
     write("report_q4.json", q4(df))
     write("report_q5.json", q5(df))
     write("report_q6.json", q6(df))
+    write("report_p1.json", p1(df))
 
 
 if __name__ == "__main__":

@@ -584,6 +584,106 @@
     }));
   }
 
+  function p1(data) {
+    var rows = data.campuses.slice().reverse();     // slowest first, like Q5
+    var byName = {};
+    data.campuses.forEach(function (c) { byName[c.campus] = c; });
+    function days(v) { return v.toFixed(1) + ' days'; }
+    function nm(c) { return c.short; }
+    var o = data.overall;
+    var cityLo = data.cities[0], cityHi = data.cities[data.cities.length - 1];
+    var byPct = data.campuses.slice().sort(function (a, b) { return b.pct_excluded - a.pct_excluded; });
+    var campusLo = byPct[byPct.length - 1], campusHi = byPct[0], campus2 = byPct[1];
+    var nc = data.new_construction;
+    var fast = data.fastest.map(function (n) { return byName[n]; });
+    var fastZero = data.fastest_zero.map(function (n) { return byName[n]; });
+    var slow = byName[data.slowest[0]];
+    // the campus area that the wrong rule would crown fastest, if it is not a true fastest
+    var flip = fastZero.filter(function (c) { return data.fastest.indexOf(c.campus) < 0; })[0] || null;
+    var flipSlowRank = flip ? data.campuses.length - data.campuses.indexOf(flip) : 0;   // 1 = slowest
+    var ordinal = ['', 'slowest', 'second slowest', 'third slowest', 'fourth slowest', 'fifth slowest', 'sixth slowest'];
+
+    document.getElementById('p1-title').textContent = flip
+      ? 'Counting blank dates as zero would make ' + nm(flip) + ' look like the fastest campus area; with both dates required it is the ' +
+        (ordinal[flipSlowRank] || 'number ' + flipSlowRank + ' slowest') + ', at ' + days(flip.median)
+      : 'Requiring both dates changes the median days on market from ' + days(o.median_zero) + ' to ' + days(o.median);
+
+    var ans = document.getElementById('p1-answer');
+    ans.textContent = '';
+    var share = pct(data.rows_excluded / data.rows_valid_price * 100);
+    ans.appendChild(el('p', '', 'I found that how I interpreted blank dates changed what the data said. Days on market is the contract date minus the list date, so I computed it only for sales with both dates: ' +
+      fmtInt.format(data.rows_used) + ' of ' + fmtInt.format(data.rows_valid_price) + ' sales in the price scope. The other ' + fmtInt.format(data.rows_excluded) + ' (' + share +
+      ') have a blank date. I left them out instead of counting them as zero days, because a blank is not zero.'));
+    var ul = el('ul');
+    if (flip) {
+      var slower = data.campuses.filter(function (c) { return c.median > flip.median; }).reverse();
+      ul.appendChild(el('li', '', nm(flip) + ' shows the difference. If blanks counted as zero, its median would fall from ' + days(flip.median) + ' to ' + days(flip.median_zero) +
+        ' and it would rank as the fastest campus area. With both dates required it is the ' + (ordinal[flipSlowRank] || 'number ' + flipSlowRank + ' slowest') +
+        (slower.length ? ', behind ' + joinList(slower.map(function (c) { return nm(c) + ' (' + days(c.median) + ')'; })) : '') + '.'));
+      ul.appendChild(el('li', '', nm(flip) + ' moves most because its blanks are not random. ' + fmtInt.format(flip.excluded) + ' of its ' + fmtInt.format(flip.sales) + ' sales (' + pct(flip.pct_excluded) +
+        ') have a blank date, ' + (flip.campus === campusHi.campus ? 'the highest share of any campus area' : 'against ' + pct(campusLo.pct_excluded) + ' at ' + nm(campusLo)) +
+        '. Across all campus areas, sales with no list date are more often new construction (' + pct(nc.no_list_pct) + ' against ' + pct(nc.listed_pct) + ' of listed sales), and sales missing a date have a lower median price (' +
+        usd(data.price_median_missing) + ' against ' + usd(data.price_median_both) + ').'));
+      ul.appendChild(el('li', '', 'So ' + nm(flip) + '\u2019s ' + days(flip.median) + ' describes its ' + fmtInt.format(flip.used) + ' listed sales, not every sale. The same choice moves the overall median from ' +
+        days(o.median) + ' to ' + days(o.median_zero) + ', and with the rule ' + (fast.length > 1 ? joinList(fast.map(nm)) + ' tie for fastest' : nm(fast[0]) + ' is fastest') + ' at ' + days(fast[0].median) + '.'));
+    } else {
+      ul.appendChild(el('li', '', 'Counting blanks as zero would cut the overall median from ' + days(o.median) + ' to ' + days(o.median_zero) + '.'));
+      ul.appendChild(el('li', '', 'The blanks are not random: the share left out runs from ' + pct(campusLo.pct_excluded) + ' at ' + nm(campusLo) + ' to ' + pct(campusHi.pct_excluded) + ' at ' + nm(campusHi) + '.'));
+    }
+    ans.appendChild(ul);
+
+    var MAX = 30;
+    var chart = document.getElementById('p1-chart');
+    var finish = frame(chart, rows.length, MAX, 5, function (u) { return String(u); }, 'Median days from listing to contract', 'Campus area', 'Change');
+    var items = [];
+    rows.forEach(function (c, i) {
+      var isAns = flip && c.campus === flip.campus;
+      var row = el('div', 'hbar-row' + (isAns ? ' is-answer' : ''));
+      row.tabIndex = 0;
+      row.setAttribute('aria-label', c.short + ': median ' + days(c.median) + ' with both dates required, ' + days(c.median_zero) + ' if blanks counted as zero');
+      var label = el('div', 'hbar-label', c.short);
+      var track = el('div', 'hbar-track');
+      var lo = c.median_zero / MAX * 100, hi = c.median / MAX * 100;
+      var link = el('div', 'db-link');
+      link.style.left = lo + '%';
+      link.style.width = (hi - lo) + '%';
+      var dm = el('div', 'db-median');
+      dm.style.left = hi + '%';
+      var dn = el('div', 'db-mean');
+      dn.style.left = lo + '%';
+      var vl = el('span', 'db-val db-val-left', c.median_zero.toFixed(1));
+      vl.style.left = lo + '%';
+      var vr = el('span', 'db-val db-val-right', c.median.toFixed(1));
+      vr.style.left = hi + '%';
+      [link, dm, dn, vl, vr].forEach(function (n) { track.appendChild(n); });
+      var diff = c.median_zero - c.median;
+      var gap = el('div', 'db-gap', (diff < 0 ? '\u2212' : '+') + Math.abs(diff).toFixed(1));
+      row.appendChild(label);
+      row.appendChild(track);
+      row.appendChild(gap);
+      chart.appendChild(row);
+      label.style.gridRow = track.style.gridRow = gap.style.gridRow = String(i + 2);
+      items.push({ row: row, anchor: dm, title: c.campus,
+                   lines: [['Both dates required', days(c.median)], ['Blank as zero', days(c.median_zero)],
+                           ['Sales left out', fmtInt.format(c.excluded) + ' (' + pct(c.pct_excluded) + ')'], ['Sales used', fmtInt.format(c.used)]] });
+    });
+    finish();
+    attachTips(chart.parentNode, document.getElementById('p1-tip'), items);
+
+    var src = 'Source: College-town home sales dataset, version 1.0 (2026). Sales priced $10,000 to $5,000,000 inclusive (n = ' + fmtInt.format(data.rows_valid_price) +
+      '). Days on market = contract date minus list date; the correct rule uses the ' + fmtInt.format(data.rows_used) +
+      ' sales with both dates, and the wrong rule treats a blank date as zero days for all ' + fmtInt.format(data.rows_valid_price) + '.';
+    document.getElementById('p1-source').textContent = src;
+    document.getElementById('p1-source2').textContent = 'Source: College-town home sales dataset, version 1.0 (2026). Sales priced $10,000 to $5,000,000 inclusive. New construction = built in the sale year or the year before.';
+
+    var tableRows = data.campuses.slice().reverse().map(function (c) {
+      return [c.campus, fmtInt.format(c.sales), fmtInt.format(c.excluded), pct(c.pct_excluded), c.median.toFixed(1), c.median_zero.toFixed(1)];
+    });
+    tableRows.push(['All campus areas', fmtInt.format(data.rows_valid_price), fmtInt.format(data.rows_excluded), pct(data.rows_excluded / data.rows_valid_price * 100),
+                    o.median.toFixed(1), o.median_zero.toFixed(1)]);
+    fillTable('p1-table', ['Campus area', 'Sales in scope', 'Left out', 'Share left out', 'Median days (both dates)', 'Median days (blank as zero)'], tableRows);
+  }
+
   function load(file, draw, titleId, name) {
     fetch(file)
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -608,4 +708,5 @@
   load('data/derived/report_q4.json', q4, 'q4-title', 'Q4');
   load('data/derived/report_q5.json', q5, 'q5-title', 'Q5');
   load('data/derived/report_q6.json', q6, 'q6-title', 'Q6');
+  load('data/derived/report_p1.json', p1, 'p1-title', 'P1');
 })();

@@ -436,6 +436,44 @@
         </details>
       </details>
     </section>
+
+    <section class="report" id="insights" aria-labelledby="p1-title">
+      <div class="report-bar">
+        <p class="report-kicker">Insights</p>
+      </div>
+      <details class="question" id="p1" open>
+        <summary class="q-head">
+          <span class="q-label">P1</span>
+          <h2 id="p1-title" class="q-title">Loading the answer…</h2>
+          <svg class="q-chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </summary>
+        <p class="q-question">Data quality: days on market needs both dates, a blank is not zero, and the blanks are not random. How was this handled, and how did it change the results?</p>
+        <div class="q-answer" id="p1-answer" aria-live="polite"></div>
+        <figure class="exhibit" id="p1-figure">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 11</span>
+            <strong class="exhibit-title">Median days on market by campus area, with and without the rule</strong>
+            <span class="exhibit-sub">Days from listing to contract. The campus area whose result changes most is in orange</span>
+          </figcaption>
+          <div class="dumbbell-key" aria-hidden="true">
+            <span class="legend-item"><span class="key-median"></span>Both dates required (used on this site)</span>
+            <span class="legend-item"><span class="key-mean"></span>Blank date counted as zero</span>
+          </div>
+          <div class="hbar dumbbell" id="p1-chart" role="img" aria-label="Dot plot of median days on market for each campus area, with the correct rule and with blank dates counted as zero"></div>
+          <div class="chart-tip" id="p1-tip" hidden></div>
+          <p class="exhibit-source" id="p1-source"></p>
+        </figure>
+        <figure class="exhibit">
+          <figcaption>
+            <span class="exhibit-no">Exhibit 12</span>
+            <strong class="exhibit-title">How many sales are left out, and what the wrong rule would show</strong>
+            <span class="exhibit-sub">Sales priced $10,000 to $5,000,000, by campus area, sorted by the correct median</span>
+          </figcaption>
+          <div class="table-scroll" id="p1-table"></div>
+          <p class="exhibit-source" id="p1-source2"></p>
+        </figure>
+      </details>
+    </section>
   </main>
 
   <footer class="site-footer">

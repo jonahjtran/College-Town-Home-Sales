@@ -65,7 +65,7 @@ The script keeps sales priced from $1,000 to $5,000,000, which leaves out 35 of 
 Two more scripts write the files behind the case study questions. Run them from the repository root; each only reads the CSV and writes the same bytes every time.
 
 ```
-python3 scripts/build_report_data.py   # report_q1.json to report_q6.json: the fixed answers for Q1 to Q6
+python3 scripts/build_report_data.py   # report_q1.json to report_q6.json (the fixed answers for Q1 to Q6) and report_p1.json (Insights P1)
 python3 scripts/build_sales_all.py     # sales_all.json: every sale (35,442 rows, blanks kept as null), used by Q7 to Q10
 python3 scripts/check_interactive.py   # checks the browser's Q7 to Q10 calculations against pandas (needs Node)
 ```
