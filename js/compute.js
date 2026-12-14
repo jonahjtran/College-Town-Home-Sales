@@ -99,8 +99,70 @@
     return { campus: campusName, budget: hi, minBeds: minBeds, n: miles.length, median: median(miles), miles: miles };
   }
 
+  /* ---- The explore section: site-wide filters ----------------------------------------------
+   * `f` holds the visitor's filters; null means "no filter":
+   *   loc      {kind: 'campus' | 'city', index}   index into d.campus_names or d.city_names
+   *   year     year of sale_date
+   *   beds     1 to 4 = exactly that many, 5 = five or more
+   *   pmin, pmax   price range in dollars, inclusive (the price scope always applies as well)
+   *   dmin, dmax   miles to campus, inclusive
+   *   bmin, bmax   year built, inclusive (a home with no year built is left out when either is set)
+   *   garage, basement, fireplace   'any' | 'yes' | 'no' | 'unknown' (a blank is Unknown, never No)
+   * Returns the matching row numbers, plus per-campus and per-city groups that use every filter
+   * except the location, so the map, the bars and the comparison can show all locations at once. */
+  function newBucket() { return { n: 0, price: [], ppsf: [], dom: [], miles: [] }; }
+  function featureOk(want, v) {
+    if (want === 'yes') return v === 1;
+    if (want === 'no') return v === 0;
+    if (want === 'unknown') return v === null;
+    return true;
+  }
+  function explore(d, f) {
+    var lo = Math.max(PRICE_MIN, f.pmin === null ? PRICE_MIN : f.pmin);
+    var hi = Math.min(PRICE_MAX, f.pmax === null ? PRICE_MAX : f.pmax);
+    var campus = d.campus_names.map(newBucket), city = d.city_names.map(newBucket);
+    var all = newBucket(), rows = [];
+    function add(b, i) {
+      b.n++;
+      b.price.push(d.price[i]);
+      if (d.sqft[i] !== null && d.sqft[i] > 0) b.ppsf.push(d.price[i] / d.sqft[i]);
+      if (d.dom[i] !== null) b.dom.push(d.dom[i]);
+      if (d.miles[i] !== null) b.miles.push(d.miles[i]);
+    }
+    for (var i = 0; i < d.rows; i++) {
+      var p = d.price[i];
+      if (p < lo || p > hi) continue;
+      if (f.year !== null && d.year[i] !== f.year) continue;
+      if (f.beds !== null && (f.beds >= 5 ? d.beds[i] < 5 : d.beds[i] !== f.beds)) continue;
+      if (f.dmin !== null || f.dmax !== null) {
+        var m = d.miles[i];
+        if (m === null || (f.dmin !== null && m < f.dmin) || (f.dmax !== null && m > f.dmax)) continue;
+      }
+      if (f.bmin !== null || f.bmax !== null) {
+        var b = d.built[i];
+        if (b === null || (f.bmin !== null && b < f.bmin) || (f.bmax !== null && b > f.bmax)) continue;
+      }
+      if (!featureOk(f.garage, d.garage[i]) || !featureOk(f.basement, d.basement[i]) || !featureOk(f.fireplace, d.fireplace[i])) continue;
+      add(campus[d.campus[i]], i);
+      add(city[d.city[i]], i);
+      if (f.loc && (f.loc.kind === 'campus' ? d.campus[i] : d.city[i]) !== f.loc.index) continue;
+      add(all, i);
+      rows.push(i);
+    }
+    return { rows: rows, all: all, campus: campus, city: city };
+  }
+  /* Median sale price, price per square foot, days on market and distance, with how many sales each used. */
+  function summary(b) {
+    return {
+      n: b.n, price: median(b.price),
+      ppsf: median(b.ppsf), ppsfN: b.ppsf.length,
+      dom: median(b.dom), domN: b.dom.length,
+      miles: median(b.miles)
+    };
+  }
+
   var api = { PRICE_MIN: PRICE_MIN, PRICE_MAX: PRICE_MAX, median: median, priceWindow: priceWindow,
-              q7: q7, q8: q8, q9: q9, q10: q10 };
+              q7: q7, q8: q8, q9: q9, q10: q10, explore: explore, summary: summary };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Calc = api;
 })(typeof window !== 'undefined' ? window : this);

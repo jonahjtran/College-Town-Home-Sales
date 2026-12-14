@@ -420,6 +420,9 @@
     window.__interactiveReady = true;
   }
 
+  // Shared with js/explore.js
+  K.niceStep = niceStep; K.niceMax = niceMax; K.columns = columns; K.joinList = joinList;
+
   fetch('data/derived/sales_all.json')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(start)

@@ -12,8 +12,8 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  <title>College-Town Home Sales Map</title>
-  <meta name="description" content="A map of home sales around 11 university campuses, colored by sale price or distance to campus.">
+  <title>College-Town Home Sales: Map, Explorer and Case Study</title>
+  <meta name="description" content="Explore 35,442 home sales around 11 university campuses with filters, a map, a comparison tool and a case study of ten questions.">
   <!-- An empty icon, so the browser doesn't log an error looking for favicon.ico -->
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -32,6 +32,7 @@
   <script defer src="js/compute.js"></script>
   <script defer src="js/report.js"></script>
   <script defer src="js/interactive.js"></script>
+  <script defer src="js/explore.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -44,8 +45,20 @@
       </button>
     </div>
   </header>
+  <nav class="site-nav" aria-label="Sections of this page">
+    <div class="wrap">
+      <a href="#campus-map">Campus map</a>
+      <a href="#explore">Explore the data</a>
+      <a href="#q1">Case study</a>
+      <a href="#insights">Insights</a>
+      <a href="#methods">Data and methods</a>
+    </div>
+  </nav>
 
   <main class="wrap">
+    <div class="report-bar" id="campus-map">
+      <p class="report-kicker">Campus map</p>
+    </div>
     <form class="controls" aria-label="Map options" onsubmit="return false">
       <div class="field">
         <label for="campus">Campus</label>
@@ -135,6 +148,179 @@
       <ul id="notes-list">
         <li>Each dot is one completed sale. Hover over or tap a dot for its details.</li>
       </ul>
+    </section>
+
+    <section class="report explore" id="explore" aria-labelledby="explore-title">
+      <div class="report-bar">
+        <p class="report-kicker" id="explore-title">Explore the data</p>
+        <div class="report-actions">
+          <button type="button" class="text-button" id="ex-copy">Copy link to this view</button>
+          <button type="button" class="text-button" id="ex-reset">Reset filters</button>
+        </div>
+      </div>
+      <p class="explore-lede">Choose filters to change the key numbers, map, charts, comparison and table in this section. Q1 to Q6 always use the full dataset, and Q7 to Q10 use their own settings. Sales priced outside $10,000 to $5,000,000 are never counted.</p>
+      <p class="map-status-line" id="ex-status" role="status">Loading sales…</p>
+
+      <form class="filters" id="ex-filters" novalidate onsubmit="return false" aria-label="Filters" hidden>
+        <div class="filter-row">
+          <div class="field">
+            <label for="ex-loc">Location</label>
+            <select id="ex-loc"></select>
+          </div>
+          <div class="field">
+            <label for="ex-year">Year sold</label>
+            <select id="ex-year"></select>
+          </div>
+          <div class="field">
+            <label for="ex-beds">Bedrooms</label>
+            <select id="ex-beds">
+              <option value="any">Any</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5 or more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ex-pmin">Price range (USD)</label>
+            <div class="range-inputs">
+              <input class="num" type="number" id="ex-pmin" inputmode="numeric" min="0" step="1000" placeholder="No minimum" aria-label="Minimum sale price in dollars">
+              <span aria-hidden="true">to</span>
+              <input class="num" type="number" id="ex-pmax" inputmode="numeric" min="0" step="1000" placeholder="No maximum" aria-label="Maximum sale price in dollars">
+            </div>
+          </div>
+        </div>
+        <div class="filter-row">
+          <div class="field range-field" id="ex-dist"></div>
+          <div class="field range-field" id="ex-built"></div>
+        </div>
+        <div class="filter-row">
+          <fieldset class="field">
+            <legend>Garage</legend>
+            <div class="segmented small" id="ex-garage"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Basement</legend>
+            <div class="segmented small" id="ex-basement"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Fireplace</legend>
+            <div class="segmented small" id="ex-fireplace"></div>
+          </fieldset>
+        </div>
+        <p class="filter-note">Unknown means the dataset leaves that home feature blank. It is never counted as No.</p>
+      </form>
+
+      <div id="ex-body" hidden>
+        <p class="ex-summary" id="ex-summary" aria-live="polite"></p>
+        <div class="tiles tiles-five" aria-label="Key numbers for the sales that match the filters" aria-live="polite">
+          <div class="tile">
+            <div class="tile-label">Sales</div>
+            <div class="tile-value" id="ex-n">–</div>
+            <div class="tile-note" id="ex-n-note">&nbsp;</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Median sale price</div>
+            <div class="tile-value" id="ex-price">–</div>
+            <div class="tile-note">Half sold for less, half for more</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Median price per sq ft</div>
+            <div class="tile-value" id="ex-ppsf">–</div>
+            <div class="tile-note" id="ex-ppsf-note">&nbsp;</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Median days on market</div>
+            <div class="tile-value" id="ex-dom">–</div>
+            <div class="tile-note" id="ex-dom-note">&nbsp;</div>
+          </div>
+          <div class="tile">
+            <div class="tile-label">Median miles to campus</div>
+            <div class="tile-value" id="ex-miles">–</div>
+            <div class="tile-note">Straight line</div>
+          </div>
+        </div>
+
+        <div class="q-empty ex-empty" id="ex-empty" hidden>
+          <p>No sales match these filters. Widen the price range, clear a home feature or choose another location.</p>
+          <button type="button" class="text-button" id="ex-empty-reset">Reset filters</button>
+        </div>
+
+        <div class="ex-toolbar">
+          <fieldset class="field inline">
+            <legend class="visually-hidden">Show locations by</legend>
+            <div class="segmented small">
+              <input type="radio" name="ex-group" id="ex-group-campus" value="campus" checked>
+              <label for="ex-group-campus">Campus areas</label>
+              <input type="radio" name="ex-group" id="ex-group-city" value="city">
+              <label for="ex-group-city">Cities</label>
+            </div>
+          </fieldset>
+          <p class="ex-hint">Click a circle or a bar to filter by that location. Click it again to clear.</p>
+        </div>
+
+        <section class="card ex-card" aria-labelledby="ex-map-title">
+          <div class="card-head">
+            <h3 id="ex-map-title">Where the matching sales are</h3>
+            <div class="legend" aria-hidden="true">
+              <span class="legend-item"><span class="swatch ex-sw"></span>Location</span>
+              <span class="legend-item"><span class="swatch ex-sw is-selected"></span>Selected</span>
+              <span class="legend-item"><span class="swatch ex-sw is-empty"></span>No matching sales</span>
+            </div>
+          </div>
+          <div class="map-frame">
+            <div id="ex-map" role="region" aria-label="Map of campus areas or cities. Select a circle to filter by that location."></div>
+          </div>
+          <p class="card-foot" id="ex-map-note">Circle size shows how many sales match. Cities sit at the median latitude and longitude of their sales; campus areas sit at the campus landmark.</p>
+        </section>
+
+        <section class="card ex-card" aria-labelledby="ex-bars-title">
+          <div class="card-head"><h3 id="ex-bars-title">Median sale price by location</h3></div>
+          <div class="ex-card-body">
+            <p class="exhibit-sub" id="ex-bars-sub"></p>
+            <div class="hbar" id="exb-chart" role="img" aria-label="Bar chart of the median sale price for each location"></div>
+            <div class="chart-tip" id="exb-tip" hidden></div>
+          </div>
+        </section>
+
+        <section class="card ex-card" aria-labelledby="ex-hist-title" id="ex-hist-card">
+          <div class="card-head"><h3 id="ex-hist-title">How sale prices are spread</h3></div>
+          <div class="ex-card-body">
+            <p class="exhibit-sub" id="ex-hist-sub"></p>
+            <div class="cols" id="exh-chart" role="img" aria-label="Histogram of sale prices for the matching sales"></div>
+            <div class="chart-tip" id="exh-tip" hidden></div>
+          </div>
+        </section>
+
+        <section class="card ex-card" aria-labelledby="ex-cmp-title">
+          <div class="card-head"><h3 id="ex-cmp-title">Compare two locations</h3></div>
+          <div class="ex-card-body">
+            <div class="cmp-pick">
+              <div class="field">
+                <label for="ex-a">First location</label>
+                <select id="ex-a"></select>
+              </div>
+              <div class="field">
+                <label for="ex-b">Second location</label>
+                <select id="ex-b"></select>
+              </div>
+            </div>
+            <p class="cmp-lede" id="ex-cmp-lede" aria-live="polite"></p>
+            <div class="cmp" id="ex-cmp"></div>
+            <p class="filter-note">The comparison uses every filter above except Location.</p>
+          </div>
+        </section>
+
+        <section class="card ex-card" aria-labelledby="ex-table-title" id="ex-table-card">
+          <div class="card-head">
+            <h3 id="ex-table-title">Matching sales</h3>
+            <p class="ex-count" id="ex-count" aria-live="polite"></p>
+          </div>
+          <div class="table-scroll ex-table-wrap" id="ex-table"></div>
+          <div class="ex-more"><button type="button" class="text-button" id="ex-more">Show 25 more</button></div>
+        </section>
+      </div>
     </section>
 
     <section class="report" aria-labelledby="q1-title">
@@ -490,6 +676,45 @@
           </ul>
         </div>
       </details>
+    </section>
+
+    <section class="report methods" id="methods" aria-labelledby="methods-title">
+      <div class="report-bar">
+        <p class="report-kicker" id="methods-title">Data and methods</p>
+      </div>
+      <div class="methods-body">
+        <h2 class="methods-head">How the numbers on this site are made</h2>
+        <dl class="methods-list">
+          <div>
+            <dt>Dataset</dt>
+            <dd>College-town home sales dataset, version 1.0 (2026), from the University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. It has <span id="dm-rows">35,442</span> sales around 11 university campuses, read from <code>data/college_town_home_sales.csv</code>. The dataset files are never edited.</dd>
+          </div>
+          <div>
+            <dt>Price rule</dt>
+            <dd>Unless a question says otherwise, only sales priced from $10,000 to $5,000,000 inclusive are counted (<span id="dm-scope">35,371</span> sales). This is a scope rule, not a claim that every other price is wrong. Q2 and Q3 compare it with using all rows, and Q9 uses all rows.</dd>
+          </div>
+          <div>
+            <dt>Days on market</dt>
+            <dd>The contract date minus the list date, in days. Only sales with both dates count, so <span id="dm-dom">0</span> sales in the price scope are left out of every days-on-market answer. A blank date is not zero days; Insights P1 shows how much that choice changes the results.</dd>
+          </div>
+          <div>
+            <dt>Missing values</dt>
+            <dd>Blanks are never filled in or guessed. A blank home feature is Unknown, never No: <span id="dm-basement">0</span> sales have no basement value and <span id="dm-fireplace">0</span> have no fireplace value. A sale with a blank value is left out of only the calculation that needs that value, such as price per square foot (<span id="dm-sqft">0</span> sales with no living area).</dd>
+          </div>
+          <div>
+            <dt>Places</dt>
+            <dd>Campus area is the dataset&rsquo;s university column (11 values). City is the city and state together, such as Champaign, IL (18 values). Year and month come from the sale date. Sales are never removed for sharing a street address; the listing ID is the key.</dd>
+          </div>
+          <div>
+            <dt>Statistics</dt>
+            <dd>The median is used unless a question asks for the mean. Prices are shown in whole dollars and other numbers to one decimal. When places tie, all of them are named.</dd>
+          </div>
+          <div>
+            <dt>Chart types</dt>
+            <dd>Horizontal bars (Q1, Q7, Q8), a dot plot (Q2 and P1), a slope chart (Q3), diverging bars (Q4), a box plot (Q5), a lollipop chart (Q6), columns (Q9) and a histogram (Q10). The explore section adds a map, bars and a histogram.</dd>
+          </div>
+        </dl>
+      </div>
     </section>
   </main>
 

@@ -72,6 +72,14 @@ python3 scripts/check_interactive.py   # checks the browser's Q7 to Q10 calculat
 
 Q7 to Q10 recompute in the browser from `sales_all.json` with `js/compute.js`, so any setting a visitor types gives an answer from the data. Their settings are kept in the page address.
 
+### Explore section
+
+The "Explore the data" section (`js/explore.js`) has site-wide filters (location, year sold, bedrooms, price range, distance from campus and year built with sliders, and garage, basement and fireplace as Any, Yes, No or Unknown). They drive the key numbers, a clickable map of campus areas or cities, a median price bar chart, a price histogram, a two-location comparison and a sortable table of the matching sales. The calculations are `Calc.explore` and `Calc.summary` in `js/compute.js`, on `sales_all.json`. Filters are kept in the page address as `f_` settings (for example `?f_year=2025&f_beds=3`), so a copied link restores the view. They change this section only; Q1 to Q6 and Q7 to Q10 are not affected.
+
+```
+python3 scripts/check_explore.py       # checks the filter calculations against pandas on the CSV (needs Node)
+```
+
 ## Tools we used
 
 - **Claude Code** (Anthropic), the AI coding agent that wrote the script and the site, using the Claude Sonnet 5.5 and Claude Fable 5.2 models
